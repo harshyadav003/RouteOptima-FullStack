@@ -11,6 +11,10 @@
     const origin = req.get("Origin");
 
     if(origin && !allowedOrigins.includes(origin)){
+        console.warn("Origin mismatch:", JSON.stringify({
+            received: origin,
+            allowed: allowedOrigins
+        }));
         return res.status(403).json({
             error:"Untrusted request origin"
         });
@@ -29,3 +33,4 @@
 }
 
 module.exports = csrfProtection;
+
