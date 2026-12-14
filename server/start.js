@@ -32,9 +32,14 @@ async function start() {
 start().catch(error=>{
 
     console.error("Startup failed:",error.name);
+    console.error("Error code:",error.code ?? "none");
+    console.error("JWT valid length:",(process.env.JWT_SECRET || "").length >= 64);
+    console.error("MongoDB URI configured:",Boolean(process.env.MONGODB_URI));
+    console.error("Error category:",error.message === "JWT secret not configured" ? "Invalid JWT configuration" : "Other startup error");
 
     process.exit(1);
 });
+
 
 
 
