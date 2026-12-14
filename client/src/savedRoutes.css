@@ -1,0 +1,223 @@
+﻿.rs-library {
+    display: grid;
+    gap: 22px;
+}
+
+.rs-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 0;
+}
+
+.rs-heading small {
+    letter-spacing: 1.8px;
+    color: var(--ro-accent);
+    font-size: 10px;
+}
+
+.rs-heading h1 {
+    font-size: 32px;
+    margin: 10px 0;
+    letter-spacing: -1px;
+}
+
+.rs-heading p {
+    margin: 0;
+}
+
+.rs-library button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.rs-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 15px;
+    background: var(--ro-surface);
+    border: 1px solid var(--ro-border);
+    border-radius: 9px;
+    color: var(--ro-muted);
+    max-width: 480px;
+}
+
+.rs-library .rs-search input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.rs-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill,minmax(min(280px,100%),1fr));
+    gap: 18px;
+}
+
+.rs-card {
+    min-width: 0;
+    display: grid;
+    gap: 18px;
+}
+
+.rs-card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.rs-route-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--ro-ambient);
+    color: var(--ro-accent);
+}
+
+.rs-card-title {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.rs-card-title h3 {
+    margin: 0 0 5px;
+}
+
+.rs-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rs-card-meta span {
+    padding: 5px 10px;
+    background: var(--ro-active);
+    border-radius: 5px;
+    color: var(--ro-muted);
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+.rs-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ro-border);
+}
+
+.rs-actions button:first-child {
+    flex: 1;
+}
+
+.rs-library button.rs-delete {
+    color: #ef4444;
+    background: transparent;
+}
+
+.rs-library button.rs-delete:hover {
+    background: rgba(239,68,68,.12);
+}
+
+.rs-count {
+    font-size: 12px;
+    color: var(--ro-muted);
+}
+
+.rs-preview {
+    display: grid;
+    gap: 20px;
+}
+
+.rs-preview .rs-card-top {
+    justify-content: space-between;
+}
+
+.rs-preview h2 {
+    margin: 6px 0;
+}
+
+.rs-metrics {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+}
+
+.rs-metrics > div {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    background: var(--ro-bg);
+    border: 1px solid var(--ro-border);
+    border-radius: 9px;
+}
+
+.rs-metrics svg {
+    color: var(--ro-accent);
+}
+
+.rs-metrics strong {
+    font-size: 22px;
+    letter-spacing: -.5px;
+}
+
+.rs-preview .map {
+    height: clamp(320px,50vh,500px);
+}
+
+.rs-sequence {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rs-sequence span {
+    padding: 9px 13px;
+    background: var(--ro-active);
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.rs-library button.rs-primary {
+    background: var(--ro-text);
+    color: var(--ro-bg);
+    justify-self: start;
+}
+
+.rs-empty {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 70px 20px;
+    background: var(--ro-surface);
+    border: 1px dashed var(--ro-border);
+    border-radius: 12px;
+}
+
+.rs-empty svg {
+    color: var(--ro-accent);
+}
+
+.rs-empty h2,
+.rs-empty p {
+    margin: 4px 0;
+}
+
+@media(max-width:650px) {
+    .rs-metrics {
+        grid-template-columns: 1fr;
+    }
+}

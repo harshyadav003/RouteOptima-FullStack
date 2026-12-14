@@ -1,0 +1,108 @@
+﻿.rd-map-panel {
+    display: grid;
+    gap: 16px;
+    padding: 16px;
+    margin: 20px 0;
+    background: var(--ro-surface);
+    border: 1px solid var(--ro-border);
+    border-radius: 12px;
+    box-shadow: 0 0 35px var(--ro-ambient);
+}
+
+.rd-map {
+    width: 100%;
+    height: clamp(350px,55vh,650px);
+    border-radius: 10px;
+    border: 1px solid var(--ro-border);
+}
+
+.rd-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.rd-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ro-muted);
+}
+
+.rd-legend i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.rd-capacity {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.rd-capacity-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ro-muted);
+}
+
+.rd-capacity-heading strong {
+    color: var(--ro-accent);
+}
+
+.rd-capacity progress {
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--ro-active);
+}
+
+.rd-capacity progress::-webkit-progress-bar {
+    background: var(--ro-active);
+}
+
+.rd-capacity progress::-webkit-progress-value {
+    background: var(--ro-accent);
+    border-radius: 10px;
+}
+
+.rd-capacity progress::-moz-progress-bar {
+    background: var(--ro-accent);
+}
+
+.rd-status {
+    display: inline-block;
+    padding: 6px 10px;
+    background: var(--ro-active);
+    color: var(--ro-muted);
+    border-radius: 6px;
+    text-transform: capitalize;
+    font-size: 12px;
+}
+
+.rd-status.completed {
+    background: rgba(16,185,129,.13);
+    color: var(--ro-accent);
+}
+
+.rd-status.in-progress {
+    background: rgba(59,130,246,.13);
+    color: #3b82f6;
+}
+
+.rd-status.confirmed {
+    background: rgba(234,179,8,.13);
+    color: #ca8a04;
+}
+
+.rd-status.cancelled {
+    background: rgba(239,68,68,.13);
+    color: #ef4444;
+}

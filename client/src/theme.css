@@ -1,0 +1,59 @@
+﻿:root,
+:root[data-theme="dark"] {
+    --ro-bg: #090909;
+    --ro-sidebar: #101010;
+    --ro-surface: #151515;
+    --ro-hover: #202020;
+    --ro-active: #292929;
+    --ro-border: #2b2b2b;
+    --ro-text: #ededed;
+    --ro-muted: #a1a1aa;
+    --ro-accent: #10b981;
+    --ro-ambient: rgba(16,185,129,.065);
+}
+
+:root[data-theme="light"] {
+    --ro-bg: #fafafa;
+    --ro-sidebar: #f1f1f1;
+    --ro-surface: #ffffff;
+    --ro-hover: #eeeeee;
+    --ro-active: #e4e4e4;
+    --ro-border: #dedede;
+    --ro-text: #171717;
+    --ro-muted: #626262;
+    --ro-accent: #047857;
+    --ro-ambient: rgba(16,185,129,.055);
+}
+
+.ro-theme-selector {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px;
+    border: 1px solid var(--ro-border);
+    border-radius: 9px;
+    background: var(--ro-sidebar);
+}
+
+.ro-theme-selector button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ro-muted);
+    cursor: pointer;
+}
+
+.ro-theme-selector button.active {
+    background: var(--ro-active);
+    color: var(--ro-text);
+}
+
+.ro-theme-selector button:hover {
+    background: var(--ro-hover);
+}

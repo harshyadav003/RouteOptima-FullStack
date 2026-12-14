@@ -1,0 +1,145 @@
+﻿.dr-dashboard {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px;
+    color: var(--ro-text);
+    min-height: 90vh;
+    background: radial-gradient(
+        ellipse at 90% 0%,
+        var(--ro-ambient),
+        transparent 50%
+    );
+}
+
+.dr-dashboard h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+.dr-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--ro-accent);
+}
+
+.dr-dashboard article {
+    background: var(--ro-surface);
+    border: 1px solid var(--ro-border) !important;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px var(--ro-ambient);
+}
+
+.dr-dashboard h2 {
+    color: var(--ro-text);
+}
+
+.dr-dashboard p,
+.dr-dashboard small {
+    color: var(--ro-muted);
+}
+
+.dr-dashboard button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    padding: 10px 16px;
+    margin: 10px 0;
+    color: var(--ro-text);
+    background: var(--ro-active);
+    border: 1px solid var(--ro-border);
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.dr-dashboard button:hover:not(:disabled) {
+    border-color: var(--ro-accent);
+}
+
+.dr-dashboard button:disabled {
+    opacity: .5;
+}
+
+.dr-dashboard select {
+    padding: 11px;
+    background: var(--ro-bg);
+    color: var(--ro-text);
+    border: 1px solid var(--ro-border);
+    border-radius: 7px;
+}
+
+.dr-replan {
+    display: grid;
+    gap: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    background: var(--ro-bg);
+    border: 1px solid var(--ro-border);
+    border-radius: 10px;
+}
+
+.dr-replan h3 {
+    margin: 0;
+}
+
+.dr-replan button {
+    justify-self: start;
+}
+
+.dr-replan .map {
+    height: clamp(320px,50vh,600px);
+}
+
+.dr-stats {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+}
+
+.dr-stats article {
+    display: grid;
+    gap: 8px;
+}
+
+.dr-stats svg {
+    color: var(--ro-accent);
+}
+
+.dr-status {
+    display: inline-block;
+    padding: 6px 10px;
+    background: var(--ro-active);
+    border-radius: 6px;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.dr-status.delivered {
+    background: rgba(16,185,129,.12);
+    color: var(--ro-accent);
+}
+
+.dr-status.in-transit {
+    background: rgba(59,130,246,.12);
+    color: #3b82f6;
+}
+
+.dr-status.assigned {
+    background: rgba(234,179,8,.12);
+    color: #ca8a04;
+}
+
+.dr-dashboard [role="alert"] {
+    color: #ef4444;
+}
+
+@media(max-width:600px) {
+    .dr-dashboard {
+        padding: 15px;
+    }
+
+    .dr-stats {
+        grid-template-columns: 1fr;
+    }
+}

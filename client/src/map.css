@@ -1,0 +1,95 @@
+﻿/* ROUTEOPTIMA MAP EXPERIENCE */
+
+.leaflet-container {
+    background: var(--ro-surface);
+    font-family: Inter, "Segoe UI", sans-serif;
+}
+
+[data-theme="dark"] .ro-map-tiles {
+    filter:
+        invert(100%)
+        hue-rotate(180deg)
+        brightness(.88)
+        contrast(.90)
+        saturate(.55);
+}
+
+[data-theme="light"] .ro-map-tiles {
+    filter: none;
+}
+
+.leaflet-container:fullscreen {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+.leaflet-container .leaflet-bar {
+    border: 1px solid var(--ro-border);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    overflow: hidden;
+}
+
+.leaflet-container .leaflet-bar a {
+    background: var(--ro-surface);
+    color: var(--ro-text);
+    border-color: var(--ro-border);
+}
+
+.leaflet-container .leaflet-bar a:hover {
+    background: var(--ro-hover);
+}
+
+.leaflet-container .ro-map-fullscreen button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    background: var(--ro-surface);
+    color: var(--ro-text);
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+.leaflet-container .ro-map-fullscreen button:hover {
+    background: var(--ro-hover);
+    color: var(--ro-accent);
+}
+
+.leaflet-container .leaflet-tooltip {
+    background: var(--ro-surface);
+    color: var(--ro-text);
+    border: 1px solid var(--ro-border);
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: 0 3px 14px rgba(0,0,0,.15);
+}
+
+.leaflet-container .leaflet-tooltip-top:before {
+    border-top-color: var(--ro-border);
+}
+
+.leaflet-container .leaflet-tooltip-right:before {
+    border-right-color: var(--ro-border);
+}
+
+.leaflet-container .leaflet-control-attribution {
+    background: var(--ro-surface);
+    color: var(--ro-muted);
+    font-size: 10px;
+}
+
+.leaflet-container .leaflet-control-attribution a {
+    color: var(--ro-accent);
+}
+

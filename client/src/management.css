@@ -1,0 +1,225 @@
+﻿/* BUSINESS MANAGEMENT */
+
+.ro-manager {
+    display: grid;
+    gap: 22px;
+}
+
+.ro-manager-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 0;
+}
+
+.ro-manager-heading h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+    margin: 8px 0;
+}
+
+.ro-manager-heading p {
+    margin: 0;
+}
+
+.ro-manager-heading button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ro-text);
+    color: var(--ro-bg);
+}
+
+.ro-manager-stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+}
+
+.ro-manager-stat {
+    display: grid;
+    gap: 12px;
+    min-height: 115px;
+}
+
+.ro-manager-stat strong {
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+.ro-manager-stat svg {
+    color: var(--ro-accent);
+}
+
+.ro-manager-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ro-manager-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    padding: 4px 12px;
+    background: var(--ro-surface);
+    border: 1px solid var(--ro-border);
+    border-radius: 8px;
+    color: var(--ro-muted);
+}
+
+.ro-manager .ro-manager-search input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+}
+
+.ro-manager-form {
+    background: var(--ro-surface);
+    border: 1px solid var(--ro-border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 0 30px var(--ro-ambient);
+}
+
+.ro-manager-form label {
+    display: grid;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ro-muted);
+}
+
+.ro-manager-table {
+    overflow-x: auto;
+    background: var(--ro-surface);
+    border: 1px solid var(--ro-border);
+    border-radius: 12px;
+}
+
+.ro-manager-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.ro-manager-table th {
+    padding: 16px;
+    background: var(--ro-hover);
+    color: var(--ro-muted);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.ro-manager-table td {
+    padding: 16px;
+    border-top: 1px solid var(--ro-border);
+    color: var(--ro-text);
+}
+
+.ro-manager-table tr:hover td {
+    background: var(--ro-hover);
+}
+
+.ro-manager-table td small {
+    display: block;
+    margin-top: 5px;
+}
+
+.ro-manager-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    text-transform: capitalize;
+    background: var(--ro-active);
+    color: var(--ro-muted);
+    white-space: nowrap;
+}
+
+.ro-manager-status.delivered,
+.ro-manager-status.available,
+.ro-manager-status.active {
+    background: rgba(16,185,129,.12);
+    color: var(--ro-accent);
+}
+
+.ro-manager-status.pending,
+.ro-manager-status.maintenance {
+    background: rgba(234,179,8,.12);
+    color: #ca8a04;
+}
+
+.ro-manager-status.cancelled,
+.ro-manager-status.failed {
+    background: rgba(239,68,68,.12);
+    color: #ef4444;
+}
+
+.ro-manager-status.assigned,
+.ro-manager-status.in-transit {
+    background: rgba(59,130,246,.12);
+    color: #60a5fa;
+}
+
+.ro-manager-empty {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--ro-muted);
+}
+
+@media(max-width:800px) {
+    .ro-manager-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:500px) {
+    .ro-manager-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ro-manager-heading small {
+    color: var(--ro-accent);
+    font-size: 10px;
+    letter-spacing: 1.8px;
+}
+
+.ro-manager .ro-manager-form {
+    width: 100%;
+    max-width: 650px !important;
+}
+
+.ro-manager-form input,
+.ro-manager-form select {
+    width: 100%;
+}
+
+.ro-manager-stat {
+    background: var(--ro-surface);
+}
+
+.ro-manager-stat strong {
+    color: var(--ro-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.ro-manager-toolbar select {
+    text-transform: capitalize;
+}
+
+.ro-manager-search:focus-within {
+    border-color: var(--ro-accent);
+    box-shadow: 0 0 18px var(--ro-ambient);
+}
+
+.ro-manager article {
+    overflow-wrap: anywhere;
+}
+
