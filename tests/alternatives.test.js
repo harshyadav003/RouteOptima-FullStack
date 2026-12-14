@@ -1,6 +1,6 @@
 ﻿const test = require("node:test");
 const assert = require("node:assert/strict");
-const request = require("supertest");
+const request = require("./authenticatedRequest");
 
 const createApp = require("../server/app");
 const getAlternatives = require("../server/roadAlternatives");
@@ -103,3 +103,4 @@ test("Provider NoRoute response handled", async () => {
 
     assert.deepEqual(result, []);
 });
+

@@ -1,6 +1,6 @@
 ﻿const test = require("node:test");
 const assert = require("node:assert/strict");
-const request = require("supertest");
+const request = require("./authenticatedRequest");
 const createApp = require("../server/app");
 
 const locations = Array.from({length:7},(_,i)=>({
@@ -71,3 +71,4 @@ test("Fleet API reports infeasible capacity",async()=>{
     assert.equal(r.capacitySearch,"infeasible");
     assert.ok(r.unassigned.includes(1));
 });
+

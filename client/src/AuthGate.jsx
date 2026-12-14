@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from "react";
+﻿import { apiFetch } from "./apiFetch.js";
+import { useState, useEffect } from "react";
 import {
     Route, Mail, LockKeyhole, User,
     Eye, EyeOff, ArrowRight, LoaderCircle,
@@ -109,50 +110,37 @@ function RouteVisual() {
 export default function AuthGate({ children }) {
 
     const [user,setUser] = useState(null);
-    const [token,setToken] = useState("");
+    const token = user ? "cookie-session" : "";
     const [checkingSession,setCheckingSession] = useState(true);
 
-    useEffect(() => {
+    useEffect(()=>{
 
-        const saved = sessionStorage.getItem("routeoptima-session");
+        sessionStorage.removeItem("routeoptima-session");
 
-        if(!saved){
-            setCheckingSession(false);
-            return;
-        }
+        let active = true;
 
         async function restoreSession(){
 
             try{
-
-                const response = await fetch("/api/auth/me",{
-                    headers:{
-                        Authorization:`Bearer ${saved}`
-                    }
-                });
-
+                const response = await apiFetch("/api/auth/me");
                 const data = await response.json();
 
-                if(!response.ok || !data.user){
-                    throw new Error("Session expired");
+                if(active && response.ok && data.user){
+                    setUser(data.user);
                 }
-
-                setUser(data.user);
-                setToken(saved);
-
             }catch{
-
-                sessionStorage.removeItem("routeoptima-session");
-
+                if(active) setUser(null);
             }finally{
-
-                setCheckingSession(false);
+                if(active) setCheckingSession(false);
             }
         }
 
         restoreSession();
 
+        return ()=>{active=false;};
+
     },[]);
+
     const [register,setRegister] = useState(false);
     const [accountType,setAccountType] = useState("personal");
 
@@ -177,7 +165,7 @@ export default function AuthGate({ children }) {
 
             const endpoint = register ? "register" : "login";
 
-            const response = await fetch(`/api/auth/${endpoint}`,{
+            const response = await apiFetch(`/api/auth/${endpoint}`,{
                 method:"POST",
                 headers:{
                     "Content-Type":"application/json"
@@ -198,8 +186,8 @@ export default function AuthGate({ children }) {
             }
 
             setUser(data.user);
-            setToken(data.token);
-            sessionStorage.setItem("routeoptima-session",data.token);
+            
+            
 
         }catch(err){
 
@@ -217,49 +205,60 @@ export default function AuthGate({ children }) {
         }
     }
 
-    function logout(){
-        setEmail("");
-        setName("");
+    async function logout(){
+
+        try{
+
+            const response = await apiFetch("/api/auth/logout",{
+                method:"POST"
+            });
+
+            if(!response.ok){
+                throw new Error("Logout failed");
+            }
+
+            clearSession();
+
+        }catch{
+            window.alert("Logout failed. Please try again.");
+        }
+    }
+
+    function clearSession(){
         sessionStorage.removeItem("routeoptima-session");
         setUser(null);
-        setToken("");
+        setEmail("");
+        setName("");
         setPassword("");
         setError("");
         setRegister(false);
         setShowPassword(false);
+        setAccountType("personal");
     }
 
     useEffect(()=>{
 
-        if(!token) return;
+        if(!user) return;
 
-        function checkExpiry(){
+        async function checkSession(){
 
             try{
+                const response = await apiFetch("/api/auth/me");
 
-                const encoded = token.split(".")[1]
-                    .replace(/-/g,"+")
-                    .replace(/_/g,"/");
-
-                const payload = JSON.parse(atob(encoded));
-
-                if(!payload.exp || payload.exp*1000 <= Date.now()){
-                    logout();
+                if(response.status===401){
+                    clearSession();
                     setError("Session expired. Please sign in again.");
                 }
-
             }catch{
-                logout();
+                // Temporary network failure does not end the session.
             }
         }
 
-        checkExpiry();
-
-        const timer = setInterval(checkExpiry,1000);
+        const timer = setInterval(checkSession,60000);
 
         return ()=>clearInterval(timer);
 
-    },[token]);
+    },[user]);
 
     function switchMode(){
         setRegister(previous=>!previous);
@@ -581,6 +580,8 @@ export default function AuthGate({ children }) {
         </div>
     );
 }
+
+
 
 
 

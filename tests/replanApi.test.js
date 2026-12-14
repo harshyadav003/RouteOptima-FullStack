@@ -1,6 +1,6 @@
 ﻿const test = require("node:test");
 const assert = require("node:assert/strict");
-const request = require("supertest");
+const request = require("./authenticatedRequest");
 
 const createApp = require("../server/app");
 
@@ -142,3 +142,4 @@ test("Replanning survives geometry failure",async()=>{
     assert.equal(response.body.data.geometry,null);
     assert.ok(response.body.data.geometryWarning);
 });
+

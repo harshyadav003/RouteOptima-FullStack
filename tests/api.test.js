@@ -1,6 +1,6 @@
 ﻿const test = require("node:test");
 const assert = require("node:assert/strict");
-const request = require("supertest");
+const request = require("./authenticatedRequest");
 
 const createApp = require("../server/app");
 
@@ -77,3 +77,4 @@ test("Routing service failure handled", async () => {
 
     assert.equal(response.status, 502);
 });
+

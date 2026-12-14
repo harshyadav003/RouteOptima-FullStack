@@ -1,6 +1,6 @@
 ﻿const test = require("node:test");
 const assert = require("node:assert/strict");
-const request = require("supertest");
+const request = require("./authenticatedRequest");
 const createApp = require("../server/app");
 
 const matrix = [
@@ -83,3 +83,4 @@ test("Large routes use heuristic fallback", async () => {
     assert.equal(response.body.data.optimalityVerified, false);
     assert.equal(response.body.data.solver, "Heuristic");
 });
+

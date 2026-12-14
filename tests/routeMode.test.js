@@ -1,6 +1,6 @@
 ﻿const test = require("node:test");
 const assert = require("node:assert/strict");
-const request = require("supertest");
+const request = require("./authenticatedRequest");
 const createApp = require("../server/app");
 
 const locations = [
@@ -87,3 +87,4 @@ test("One-way geometry excludes depot return", async () => {
     assert.equal(response.status, 200);
     assert.deepEqual(receivedStops, locations);
 });
+

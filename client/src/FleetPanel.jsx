@@ -1,4 +1,5 @@
-﻿import { setupMap } from "./mapTools";
+﻿import { apiFetch } from "./apiFetch.js";
+import { setupMap } from "./mapTools";
 import { useState, useEffect, useRef } from "react";
 import L from "leaflet";
 
@@ -147,7 +148,7 @@ export default function FleetPanel({ points, disabled }) {
         setLoading(true);
 
         try {
-            const response = await fetch("/api/fleet/optimize", {
+            const response = await apiFetch("/api/fleet/optimize", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -355,4 +356,5 @@ export default function FleetPanel({ points, disabled }) {
         </section>
     );
 }
+
 

@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+﻿import { apiFetch } from "./apiFetch.js";
+import { useState } from "react";
 
 export default function SavePlan({ token, input, result, mode = "single" }) {
 
@@ -15,7 +16,7 @@ export default function SavePlan({ token, input, result, mode = "single" }) {
 
         try {
 
-            const response = await fetch("/api/plans", {
+            const response = await apiFetch("/api/plans", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -69,3 +70,4 @@ export default function SavePlan({ token, input, result, mode = "single" }) {
         </section>
     );
 }
+

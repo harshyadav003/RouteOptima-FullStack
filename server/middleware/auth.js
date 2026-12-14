@@ -31,7 +31,11 @@ async function requireAuth(req, res, next) {
 
     const header = req.headers.authorization;
 
-    if (!header || !header.startsWith("Bearer ")) {
+    const token = header?.startsWith("Bearer ")
+        ? header.slice(7)
+        : req.cookies?.routeoptima_session;
+
+    if (!token) {
         return res.status(401).json({
             error: "Authentication required"
         });
@@ -41,7 +45,7 @@ async function requireAuth(req, res, next) {
 
     try {
         payload = jwt.verify(
-            header.slice(7),
+            token,
             getSecret(),
             {
                 algorithms: ["HS256"],
@@ -102,3 +106,4 @@ module.exports = {
     requireRole,
     getSecret
 };
+

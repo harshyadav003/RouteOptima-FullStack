@@ -1,4 +1,5 @@
-﻿import { useEffect as useRestoreEffect } from "react";
+﻿import { apiFetch } from "./apiFetch.js";
+import { useEffect as useRestoreEffect } from "react";
 import SavePlan from "./SavePlan.jsx";
 import SavedPlans from "./SavedPlans.jsx";
 import SchedulingFleet from "./SchedulingFleet";
@@ -114,7 +115,7 @@ export default function App({ auth, workspace = "personal", restoredPlan, onPlan
         setResult(null);
 
         try {
-            const response = await fetch("/api/routes/optimize", {
+            const response = await apiFetch("/api/routes/optimize", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -375,6 +376,7 @@ export default function App({ auth, workspace = "personal", restoredPlan, onPlan
         </div>
     );
 }
+
 
 
 

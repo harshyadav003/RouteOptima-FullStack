@@ -1,4 +1,5 @@
-﻿import { useState, useEffect, useRef } from "react";
+﻿import { apiFetch } from "./apiFetch.js";
+import { useState, useEffect, useRef } from "react";
 import MapView from "./MapView";
 
 export default function RouteAlternatives({
@@ -37,7 +38,7 @@ export default function RouteAlternatives({
         setSelectedId(null);
 
         try {
-            const response = await fetch(
+            const response = await apiFetch(
                 "/api/routes/alternatives",
                 {
                     method: "POST",
@@ -234,3 +235,4 @@ export default function RouteAlternatives({
         </>
     );
 }
+

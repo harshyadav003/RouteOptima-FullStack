@@ -11,6 +11,12 @@ const strongPlanner = require("../engine/strongPlanner");
 const createAlternativesRouter = require("./alternativesRouter");
 const exactPlan = require("../engine/exactPlanner");
 const express = require("express");
+const cookieParser = require("cookie-parser");
+const csrfProtection = require("./middleware/csrf");
+const helmet = require("helmet");
+const { requireAuth } = require("./middleware/auth");
+const cors = require("cors");
+const { rateLimit } = require("express-rate-limit");
 const createFleetRouter = require("./fleetRouter");
 const createSearchRouter = require("./searchRouter");
 const getRoadMatrix = require("./roadMatrix");
@@ -22,7 +28,44 @@ function createApp(getMatrix = getRoadMatrix, getGeometry = getRoadGeometry, get
     const app = express();
 
     app.disable("x-powered-by");
+
+    if(process.env.NODE_ENV === "production"){
+        app.set("trust proxy", 1);
+    }
+
+    app.use(helmet());
+    app.use(cookieParser());
+
+    const allowedOrigins = (
+        process.env.CLIENT_ORIGIN || "http://localhost:5173"
+    ).split(",").map(origin=>origin.trim());
+
+    app.use(cors({
+        origin(origin,callback){
+            callback(null,!origin || allowedOrigins.includes(origin));
+        },
+        credentials:true,
+        methods:["GET","POST","PATCH","DELETE","OPTIONS"],
+        allowedHeaders:["Content-Type","Authorization","X-CSRF-Token","X-Requested-With"]
+    }));
     app.use(express.json({ limit: "32kb" }));
+    app.use("/api", csrfProtection);
+
+    const routingLimiter = rateLimit({
+        windowMs: 60 * 1000,
+        limit: 30,
+        standardHeaders: "draft-8",
+        legacyHeaders: false,
+        message: {
+            error:"Too many routing requests. Try again shortly."
+        }
+    });
+
+    app.use(
+        ["/api/routes", "/api/fleet", "/api/locations"],
+        routingLimiter,
+        requireAuth
+    );
     app.use("/api/locations/search", createSearchRouter());
 
     app.use("/api/fleet", createFleetRouter(getMatrix, getGeometry));
@@ -282,6 +325,11 @@ if (require.main === module) {
 }
 
 module.exports = createApp;
+
+
+
+
+
 
 
 

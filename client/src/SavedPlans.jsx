@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from "react";
+﻿import { apiFetch } from "./apiFetch.js";
+import { useState, useEffect } from "react";
 import {
     Bookmark, Search, Route, Clock, MapPin,
     RefreshCw, Trash2, Map, X, ArrowRight
@@ -20,7 +21,7 @@ export default function SavedPlans({ token, onReuse }) {
 
     async function request(path="",method="GET") {
 
-        const response = await fetch(`/api/plans${path}`,{
+        const response = await apiFetch(`/api/plans${path}`,{
             method,
             headers:{
                 Authorization:`Bearer ${token}`
@@ -302,3 +303,4 @@ export default function SavedPlans({ token, onReuse }) {
         </div>
     );
 }
+

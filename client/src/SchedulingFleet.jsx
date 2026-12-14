@@ -1,4 +1,5 @@
-﻿import { setupMap } from "./mapTools";
+﻿import { apiFetch } from "./apiFetch.js";
+import { setupMap } from "./mapTools";
 import { useState, useEffect, useRef } from "react";
 import L from "leaflet";
 import FleetPanel from "./FleetPanel";
@@ -142,7 +143,7 @@ function SchedulePanel({points}) {
         setLoading(true);
 
         try {
-            const response = await fetch(
+            const response = await apiFetch(
                 "/api/fleet/time-windows",
                 {
                     method:"POST",
@@ -457,4 +458,5 @@ export default function SchedulingFleet(props) {
         </>
     );
 }
+
 

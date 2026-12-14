@@ -1,6 +1,7 @@
-﻿export async function api(token, path, method = "GET", body) {
+﻿import { apiFetch } from "./apiFetch.js";
+export async function api(token, path, method = "GET", body) {
 
-    const response = await fetch(`/api${path}`, {
+    const response = await apiFetch(`/api${path}`, {
 
         method,
 
@@ -20,3 +21,4 @@
 
     return data.data;
 }
+

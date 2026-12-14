@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+﻿import { apiFetch } from "./apiFetch.js";
+import { useState } from "react";
 import { RefreshCw, Route, Clock } from "lucide-react";
 import MapView from "./MapView";
 
@@ -52,7 +53,7 @@ export default function DynamicReplan({ assignment }) {
                 throw new Error("Location coordinates unavailable.");
             }
 
-            const response = await fetch("/api/routes/replan",{
+            const response = await apiFetch("/api/routes/replan",{
                 method:"POST",
                 headers:{
                     "Content-Type":"application/json"
@@ -176,4 +177,5 @@ export default function DynamicReplan({ assignment }) {
         </div>
     );
 }
+
 

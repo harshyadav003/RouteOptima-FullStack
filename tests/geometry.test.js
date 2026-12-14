@@ -1,6 +1,6 @@
 ﻿const test = require("node:test");
 const assert = require("node:assert/strict");
-const request = require("supertest");
+const request = require("./authenticatedRequest");
 const createApp = require("../server/app");
 
 const locations = [
@@ -65,3 +65,4 @@ test("Geometry failure preserves optimization result", async () => {
     assert.equal(response.body.data.geometry, null);
     assert.ok(response.body.data.geometryWarning);
 });
+

@@ -1,6 +1,6 @@
 ﻿const test = require("node:test");
 const assert = require("node:assert/strict");
-const request = require("supertest");
+const request = require("./authenticatedRequest");
 
 const createApp = require("../server/app");
 const strongPlanner = require("../engine/strongPlanner");
@@ -84,3 +84,4 @@ for (const closed of [false, true]) {
         if (closed) assert.equal(r.route.at(-1), 0);
     });
 }
+

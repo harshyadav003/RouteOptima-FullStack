@@ -1,6 +1,6 @@
 ﻿const test = require("node:test");
 const assert = require("node:assert/strict");
-const request = require("supertest");
+const request = require("./authenticatedRequest");
 const createApp = require("../server/app");
 
 const matrix = [
@@ -158,3 +158,4 @@ test("Scheduled geometry failure preserves schedule",async()=>{
     assert.equal(response.body.data.routes[0].geometry,null);
     assert.ok(response.body.data.routes[0].geometryWarning);
 });
+

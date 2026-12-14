@@ -1,6 +1,6 @@
 ﻿const test = require("node:test");
 const assert = require("node:assert/strict");
-const request = require("supertest");
+const request = require("./authenticatedRequest");
 const createApp = require("../server/app");
 
 const locations = [
@@ -120,3 +120,4 @@ test("Fleet geometry skips unused vehicles", async () => {
     assert.equal(response.body.data.routes[2].active, false);
     assert.equal(response.body.data.routes[2].geometry, null);
 });
+

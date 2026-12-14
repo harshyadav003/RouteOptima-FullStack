@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+﻿import { apiFetch } from "./apiFetch.js";
+import { useState } from "react";
 
 export default function AddressSearch({ onSelect, disabled }) {
     const [query, setQuery] = useState("");
@@ -21,7 +22,7 @@ export default function AddressSearch({ onSelect, disabled }) {
         setResults([]);
 
         try {
-            const response = await fetch("/api/locations/search", {
+            const response = await apiFetch("/api/locations/search", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -102,4 +103,5 @@ export default function AddressSearch({ onSelect, disabled }) {
         </div>
     );
 }
+
 

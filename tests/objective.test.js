@@ -1,6 +1,6 @@
 ﻿const test = require("node:test");
 const assert = require("node:assert/strict");
-const request = require("supertest");
+const request = require("./authenticatedRequest");
 const createApp = require("../server/app");
 
 const locations = [
@@ -73,3 +73,4 @@ test("Invalid optimization objective rejected", async () => {
 
     assert.equal(response.status, 400);
 });
+

@@ -1,4 +1,6 @@
-﻿const express = require("express");
+﻿const { setSessionCookie, clearSessionCookie } =
+    require("./utils/sessionCookie");
+const express = require("express");
 const { rateLimit } = require("express-rate-limit");
 
 const User = require("./models/User");
@@ -83,10 +85,13 @@ function createAuthRouter() {
                 role: accountType === "business" ? "owner" : "personal"
             });
 
+            const token = createToken(user);
+            setSessionCookie(res,token);
+
             res.status(201).json({
                 success: true,
                 user: publicUser(user),
-                token: createToken(user)
+                ...(process.env.NODE_ENV !== "production" ? {token} : {})
             });
 
         } catch(error) {
@@ -132,10 +137,13 @@ function createAuthRouter() {
                 });
             }
 
+            const token = createToken(user);
+            setSessionCookie(res,token);
+
             res.json({
                 success: true,
                 user: publicUser(user),
-                token: createToken(user)
+                ...(process.env.NODE_ENV !== "production" ? {token} : {})
             });
 
         } catch {
@@ -153,9 +161,16 @@ function createAuthRouter() {
         });
     });
 
+    router.post("/logout",(req,res)=>{
+        clearSessionCookie(res);
+        res.json({success:true});
+    });
+
     return router;
 }
 
 module.exports = createAuthRouter;
+
+
 
 
