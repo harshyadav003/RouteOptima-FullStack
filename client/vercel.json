@@ -1,0 +1,12 @@
+﻿{
+    "rewrites":  [
+                     {
+                         "destination":  " https://routeoptima-fullstack.onrender.com/api/:path*",
+                         "source":  "/api/:path*"
+                     },
+                     {
+                         "destination":  "/index.html",
+                         "source":  "/(.*)"
+                     }
+                 ]
+}
