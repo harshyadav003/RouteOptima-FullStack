@@ -1,10 +1,11 @@
-﻿import { formatDuration } from "./formatDuration";
+import { formatDuration } from "./formatDuration";
 import {
     Route, Map, Bookmark, LogOut,
     PanelLeft, ChevronRight
 } from "lucide-react";
 
 import { useState } from "react";
+import { useResponsiveSidebar } from "./useResponsiveSidebar";
 import { NavLink, Routes, Route as PageRoute, Navigate, useNavigate } from "react-router-dom";
 
 import App from "./App";
@@ -13,7 +14,7 @@ import ThemeSelector from "./ThemeSelector";
 
 export default function PersonalDashboard({ auth }) {
 
-    const [collapsed,setCollapsed] = useState(() => window.innerWidth <= 900);
+    const { collapsed, mobileOpen, toggleSidebar, closeMobile, sidebarRef, toggleRef } = useResponsiveSidebar();
     const [restoredPlan,setRestoredPlan] = useState(null);
 
     const navigate = useNavigate();
@@ -26,7 +27,9 @@ export default function PersonalDashboard({ auth }) {
     return (
         <div className={`ro-dashboard ${collapsed?"ro-collapsed":""}`}>
 
-            <aside className="ro-sidebar">
+            {mobileOpen && <div className="op-mobile-backdrop" onClick={closeMobile} aria-hidden="true"/>}
+            <aside className="ro-sidebar" id="personal-sidebar" ref={sidebarRef} aria-label="Workspace navigation">
+                <button type="button" className="op-mobile-close" onClick={closeMobile} aria-label="Close navigation">×</button>
 
                 <div className="ro-brand">
                     <div className="ro-logo">
@@ -43,7 +46,7 @@ export default function PersonalDashboard({ auth }) {
                     PERSONAL WORKSPACE
                 </div>
 
-                <nav className="ro-navigation">
+                <nav className="ro-navigation" onClick={event => { if (event.target.closest("a, button")) closeMobile(); }}>
 
                     <NavLink
                         to="/personal/planner"
@@ -90,7 +93,7 @@ export default function PersonalDashboard({ auth }) {
 
             </aside>
 
-            <div className="ro-workspace">
+            <div className="ro-workspace" inert={mobileOpen || undefined}>
 
                 <div className="ro-topbar">
 
@@ -98,8 +101,11 @@ export default function PersonalDashboard({ auth }) {
 
                         <button
                             className="ro-icon-button"
-                            aria-label="Toggle sidebar"
-                            onClick={()=>setCollapsed(v=>!v)}
+                            aria-label="Toggle navigation"
+                            aria-expanded={!collapsed}
+                            aria-controls="personal-sidebar"
+                            ref={toggleRef}
+                            onClick={toggleSidebar}
                         >
                             <PanelLeft size={19}/>
                         </button>

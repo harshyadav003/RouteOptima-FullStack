@@ -1,5 +1,6 @@
-﻿import { cloneElement } from "react";
+import { cloneElement } from "react";
 import { useState } from "react";
+import { useResponsiveSidebar } from "./useResponsiveSidebar";
 
 import {
     LayoutDashboard, Package, Truck, Users,
@@ -32,7 +33,7 @@ export default function BusinessDashboard({auth,children}) {
 
     const workspace = "business";
     const [page,setPage] = useState("overview");
-    const [collapsed,setCollapsed] = useState(() => window.innerWidth <= 900);
+    const { collapsed, mobileOpen, toggleSidebar, closeMobile, sidebarRef, toggleRef } = useResponsiveSidebar();
     const [restoredPlan,setRestoredPlan] = useState(null);
 
     function reusePlan(plan) {
@@ -49,7 +50,9 @@ export default function BusinessDashboard({auth,children}) {
     return (
         <div className={`ro-dashboard ${collapsed?"ro-collapsed":""}`}>
 
-            <aside className="ro-sidebar">
+            {mobileOpen && <div className="op-mobile-backdrop" onClick={closeMobile} aria-hidden="true"/>}
+            <aside className="ro-sidebar" id="business-sidebar" ref={sidebarRef} aria-label="Workspace navigation">
+                <button type="button" className="op-mobile-close" onClick={closeMobile} aria-label="Close navigation">×</button>
 
                 <div className="ro-brand">
                     <div className="ro-logo">
@@ -70,7 +73,7 @@ export default function BusinessDashboard({auth,children}) {
                         :"BUSINESS WORKSPACE"}
                 </div>
 
-                <nav className="ro-navigation">
+                <nav className="ro-navigation" onClick={event => { if (event.target.closest("a, button")) closeMobile(); }}>
 
                     {tabs.map(([id,label,Icon])=>(
                         <button
@@ -121,7 +124,7 @@ export default function BusinessDashboard({auth,children}) {
 
             </aside>
 
-            <div className="ro-workspace">
+            <div className="ro-workspace" inert={mobileOpen || undefined}>
 
                 <div className="ro-topbar">
 
@@ -129,8 +132,11 @@ export default function BusinessDashboard({auth,children}) {
 
                         <button
                             className="ro-icon-button"
-                            aria-label="Toggle sidebar"
-                            onClick={()=>setCollapsed(v=>!v)}
+                            aria-label="Toggle navigation"
+                            aria-expanded={!collapsed}
+                            aria-controls="business-sidebar"
+                            ref={toggleRef}
+                            onClick={toggleSidebar}
                         >
                             <PanelLeft size={19}/>
                         </button>

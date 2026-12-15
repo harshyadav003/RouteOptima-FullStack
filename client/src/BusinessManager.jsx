@@ -1,4 +1,4 @@
-﻿import { Search, Plus, RefreshCw, X } from "lucide-react";
+import { Search, Plus, RefreshCw, X } from "lucide-react";
 import "./management.css";
 import { useState, useEffect } from "react";
 import { api } from "./api";
@@ -313,7 +313,7 @@ export default function BusinessManager({ token, type }) {
 
             <div style={{
                 display:"grid",
-                gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",
+                gridTemplateColumns:"repeat(auto-fit,minmax(min(260px,100%),1fr))",
                 gap:16,
                 marginTop:20
             }}>

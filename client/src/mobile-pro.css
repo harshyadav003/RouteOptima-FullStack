@@ -1,310 +1,130 @@
-﻿/* OptiPath Mobile Responsive UI */
+/* Consolidated mobile overrides. Desktop styles are intentionally unchanged. */
+.op-mobile-close, .op-mobile-backdrop { display: none !important; }
 
 @media (max-width: 900px) {
-
-    html, body, #root {
-        width: 100%;
-        min-width: 0;
-        margin: 0;
-    }
-
-    #root .ro-dashboard {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-    }
-
-    #root .ro-content {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        padding: 12px !important;
-        box-sizing: border-box;
-    }
-
-    #root .ro-topbar {
-        min-width: 0;
-        padding: 10px 12px;
-        flex-wrap: wrap;
-        gap: 8px;
-        box-sizing: border-box;
-    }
-
-    #root .app {
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-        padding: 0 !important;
-    }
-
-    #root .app > header {
-        padding: 14px 4px !important;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    #root .app > main,
-    #root main:has(> aside):has(.ro-mappls-shell) {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr) !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        gap: 14px !important;
-        padding: 0 !important;
-    }
-
-    #root .app > main > aside,
-    #root .app > main > section {
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-        box-sizing: border-box;
-    }
-
-    #root .app > main > aside {
-        padding: 14px !important;
-    }
-
-    #root .ro-content h1 {
-        font-size: 23px !important;
-        line-height: 1.3;
-        letter-spacing: -0.5px;
-    }
-
-    #root .ro-content h2 {
-        font-size: 18px;
-        overflow-wrap: anywhere;
-    }
-
-    #root .ro-content input,
-    #root .ro-content select,
-    #root .ro-content textarea {
-        min-width: 0;
-        max-width: 100%;
-        font-size: 16px !important;
-        box-sizing: border-box;
-    }
-
-    #root .address-search,
-    #root .address-search input {
-        width: 100%;
-        min-width: 0;
-        box-sizing: border-box;
-    }
-
-    #root .app button.primary {
-        width: 100%;
-        min-height: 46px;
-        font-size: 15px;
-    }
-
-    #root .ro-mappls-shell {
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-        box-sizing: border-box;
-    }
-
-    #root .app .ro-mappls-shell > div[id^="mappls-"],
-    #root .ro-mappls-shell > div[id^="mappls-"] {
-        height: clamp(280px, 48vh, 420px) !important;
-        width: 100% !important;
-        max-width: 100% !important;
-    }
-
-    #root .results {
-        width: 100%;
-        min-width: 0;
-    }
-
-    #root .app .results .metrics {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
-    }
-
-    #root .results .metrics article {
-        min-width: 0;
-        min-height: 90px;
-        padding: 12px !important;
-    }
-
-    #root .app .results .metrics h2 {
-        font-size: clamp(16px, 4.5vw, 23px) !important;
-        overflow-wrap: anywhere;
-    }
-
-    #root .app .results .metrics small {
-        font-size: 12px !important;
-    }
-
-    #root .sequence {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-
-    #root .sequence span {
-        max-width: 100%;
-        white-space: normal;
-        overflow-wrap: anywhere;
-        font-size: 12px !important;
-    }
-
-    #root .ro-stat-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px;
-    }
-
-    #root .ro-stat-card {
-        min-width: 0;
-        min-height: 110px;
-        padding: 12px;
-    }
-
-    #root .ro-stat-value {
-        font-size: 25px;
-        overflow-wrap: anywhere;
-    }
-
-    #root .ro-analytics-grid {
-        grid-template-columns: minmax(0, 1fr) !important;
-    }
-
-    #root .ro-table-wrap {
-        max-width: 100%;
-        overflow-x: auto;
-    }
-}
-
-@media (max-width: 480px) {
-
-    #root .ro-content {
-        padding: 8px !important;
-    }
-
-    #root .ro-topbar {
-        padding: 8px;
-    }
-
-    #root .app > main > aside {
-        padding: 10px !important;
-    }
-
-    #root .ro-overview-heading {
-        padding: 12px 0;
-    }
-
-    #root .ro-overview-heading h1 {
-        font-size: 22px !important;
-    }
-
-    #root .ro-dashboard .ro-theme-selector button {
-        padding: 0 7px;
-    }
-}
-
-@media (max-width: 360px) {
-    #root .app .results .metrics,
-    #root .ro-stat-grid {
-        grid-template-columns: minmax(0, 1fr) !important;
-    }
-}
-
-
-/* MOBILE DASHBOARD ROOT FIX */
-
-@media (max-width: 900px) {
-
-    #root .ro-dashboard,
-    #root .ro-dashboard.ro-collapsed {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr) !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-    }
-
-    #root .ro-dashboard > :not(.ro-sidebar) {
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-        margin-left: 0 !important;
-        box-sizing: border-box;
-        grid-column: 1 / -1;
-    }
-
+    html, body, #root { width: 100%; min-width: 0 !important; margin: 0; }
+    #root .ro-dashboard { --sidebar-width: 0px; width: 100%; min-width: 0; max-width: 100%; background-attachment: scroll; }
+    #root .ro-dashboard > .ro-workspace { width: 100%; min-width: 0; max-width: 100%; margin-left: 0 !important; transition: none; }
     #root .ro-dashboard > .ro-sidebar {
-        position: fixed !important;
-        inset: 0 auto 0 0 !important;
-        width: min(260px, 82vw) !important;
-        height: 100dvh !important;
-        max-width: 82vw !important;
-        overflow-y: auto !important;
-        z-index: 2000 !important;
-        box-sizing: border-box;
-        box-shadow: 8px 0 35px rgba(0,0,0,.3);
-        transition: transform .2s ease;
+        position: fixed; inset: 0 auto 0 0; width: min(300px, 86vw) !important;
+        height: 100vh; height: 100dvh; padding: 12px; z-index: 3000;
+        overflow: auto; overscroll-behavior: contain; transition: transform .2s ease;
+        background: var(--ro-sidebar); box-shadow: 8px 0 30px #0005;
     }
-
-    #root .ro-dashboard.ro-collapsed > .ro-sidebar {
-        transform: translateX(-110%);
-        visibility: hidden;
-        pointer-events: none;
-    }
-
-    #root .ro-dashboard:not(.ro-collapsed) > .ro-sidebar {
-        transform: translateX(0);
-        visibility: visible;
-    }
-
-    #root .ro-dashboard:not(.ro-collapsed) .ro-nav-item span,
-    #root .ro-dashboard:not(.ro-collapsed) .ro-brand-text,
-    #root .ro-dashboard:not(.ro-collapsed) .ro-profile-text,
-    #root .ro-dashboard:not(.ro-collapsed) .ro-nav-label {
-        display: revert !important;
-    }
-
-    #root .ro-dashboard .ro-navigation {
-        min-width: 0;
-        width: 100%;
-    }
-
-    #root .ro-dashboard .ro-nav-item {
-        width: 100%;
-        justify-content: flex-start;
-        min-height: 44px;
-    }
-
-    #root .ro-topbar {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-height: 56px;
-    }
-
-    #root .ro-content,
-    #root .ro-content > *,
-    #root .app > main > * {
-        min-width: 0 !important;
-        max-width: 100% !important;
-        box-sizing: border-box;
-    }
-
-    #root .app > main {
-        grid-template-columns: minmax(0, 1fr) !important;
-    }
-
-    #root .ro-breadcrumb {
-        min-width: 0;
-        flex-wrap: wrap;
-    }
-
-    #root .ro-dashboard button {
-        touch-action: manipulation;
-    }
-
-    #root .ro-table-wrap {
-        width: 100%;
-        overflow-x: auto;
-    }
+    #root .ro-dashboard.ro-collapsed > .ro-sidebar { transform: translateX(-105%); visibility: hidden; pointer-events: none; }
+    #root .ro-dashboard:not(.ro-collapsed) > .ro-sidebar { transform: translateX(0); visibility: visible; }
+    #root .ro-dashboard:not(.ro-collapsed) :is(.ro-brand-text,.ro-profile-text,.ro-nav-item span,.ro-nav-label) { display: revert !important; }
+    #root .ro-dashboard .ro-nav-item { justify-content: flex-start; min-height: 44px; white-space: normal; }
+    #root .ro-dashboard .ro-brand { padding: 8px 4px 20px; }
+    #root .op-mobile-backdrop { display: block !important; position: fixed; inset: 0; background: #0009; z-index: 2999; }
+    #root .op-mobile-close { display: grid !important; place-items: center; align-self: flex-end; width: 44px; height: 44px; padding: 0; margin: 0 0 8px; font-size: 28px; color: var(--ro-text); background: var(--ro-active); border: 1px solid var(--ro-border); }
+    #root .ro-dashboard .ro-topbar { width: 100%; min-width: 0; padding: 8px 10px; gap: 8px; flex-wrap: wrap; min-height: 56px; }
+    #root .ro-breadcrumb { min-width: 0; flex: 1 1 auto; gap: 6px; }
+    #root .ro-breadcrumb strong { overflow-wrap: anywhere; }
+    #root .ro-dashboard .ro-icon-button { width: 44px; height: 44px; flex: 0 0 44px; margin: 0; }
+    #root .ro-dashboard .ro-theme-selector { flex: 0 0 auto; }
+    #root .ro-dashboard .ro-theme-selector button { min-height: 36px; padding: 0 7px; }
+    #root .ro-content, #root .ro-content:has(.app) { width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin: 0; padding: 12px !important; }
+    #root .ro-content > *, #root .ro-content article, #root .ro-content section, #root .ro-content fieldset { min-width: 0; max-width: 100%; }
+    #root .ro-content :is(p,h1,h2,h3,h4,small,label), #root .op-driver :is(p,h2,h3,small) { overflow-wrap: anywhere; }
+    #root .ro-content h1 { font-size: clamp(22px,5vw,28px); letter-spacing: -.5px; line-height: 1.25; }
+    #root .ro-content h2 { font-size: 19px; }
+    #root .ro-content :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea), #root .op-driver :is(select,textarea) { min-width: 0; max-width: 100%; font-size: 16px !important; min-height: 44px; }
+    #root .ro-content input:is([type="checkbox"],[type="radio"]) { width: auto; flex-shrink: 0; }
+    #root .ro-content button, #root .op-driver button { max-width: 100%; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
+    #root .ro-content fieldset { margin-inline: 0; padding: 10px; width: 100%; }
+    #root .app { width: 100% !important; min-width: 0 !important; max-width: 100% !important; padding: 0 !important; }
+    #root .app > header { padding: 12px 4px !important; gap: 8px; flex-wrap: wrap; }
+    #root .app > main, #root main:has(> aside):has(.ro-mappls-shell) { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; padding: 0 !important; width: 100% !important; min-width: 0; }
+    #root .app > main > :is(aside,section) { width: 100%; min-width: 0; max-width: 100%; }
+    #root .app > main > aside { padding: 12px !important; }
+    #root .app .actions { gap: 8px; }
+    #root .app .actions > button { flex: 1 1 0; min-width: 0; }
+    #root .address-search, #root .address-search input { width: 100%; min-width: 0; }
+    #root .address-search button { line-height: 1.4; }
+    #root .address-search-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    #root .address-search-controls input { flex: 1 1 180px; }
+    #root .address-search-controls button { flex: 1 1 70px; }
+    #root .app button.primary { min-height: 48px; font-size: 15px; width: 100%; }
+    #root .ro-mappls-shell { width: 100% !important; min-width: 0; max-width: 100%; padding: 8px; }
+    #root .ro-mappls-shell::before { font-size: 13px; margin-bottom: 8px; }
+    #root .ro-dashboard .ro-content .ro-mappls-shell > .op-map-canvas,
+    #root .app .ro-mappls-shell > div[id^="mappls-"],
+    #root .ro-mappls-shell > .op-map-canvas { width: 100% !important; max-width: 100% !important; height: clamp(280px, 48vh, 420px) !important; }
+    #root .results { width: 100%; min-width: 0; padding: 12px; }
+    #root .app .results .metrics, #root .fleet-results .metrics { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 8px; }
+    #root .results .metrics article, #root .fleet-results .metrics article { min-width: 0; min-height: 90px; padding: 10px !important; }
+    #root .app .results .metrics h2 { font-size: clamp(17px,4.5vw,23px) !important; overflow-wrap: anywhere; }
+    #root .app .results .metrics small { font-size: 12px !important; }
+    #root :is(.sequence,.rs-sequence) { gap: 6px; }
+    #root :is(.sequence,.rs-sequence) span { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    #root .fleet-panel { padding: 12px; min-width: 0; }
+    #root .fleet-input { flex-wrap: wrap; gap: 8px; }
+    #root .fleet-input label { flex: 1 1 160px; min-width: 0; }
+    #root .vehicle-result { padding: 12px; min-width: 0; }
+    #root .vehicle-result table { min-width: 420px; border-collapse: collapse; }
+    #root .vehicle-result :is(th,td) { padding: 6px; text-align: left; }
+    #root :is(.ro-overview,.ro-manager,.rs-library,.op-dispatch) { min-width: 0; width: 100%; gap: 14px; }
+    #root :is(.ro-stat-grid,.ro-manager-stats) { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px; }
+    #root :is(.ro-stat-card,.ro-manager-stat) { min-width: 0; min-height: 100px; padding: 12px; }
+    #root :is(.ro-stat-value,.ro-manager-stat strong) { font-size: 25px; overflow-wrap: anywhere; }
+    #root :is(.ro-analytics-grid,.op-dp-grid) { grid-template-columns: minmax(0,1fr) !important; gap: 12px; }
+    #root .ro-chart-card, #root .ro-recent { padding: 12px; min-width: 0; }
+    #root .ro-chart-legend { grid-template-columns: minmax(0,1fr); }
+    #root .ro-manager-form { width: 100%; padding: 12px; }
+    #root .ro-manager-toolbar > * { flex: 1 1 180px; min-width: 0; }
+    #root .ro-manager-search input, #root .rs-search input { width: 100%; min-width: 0; }
+    #root .rs-search { width: 100%; max-width: 100%; }
+    #root .rs-grid { grid-template-columns: repeat(auto-fill,minmax(min(280px,100%),1fr)); gap: 12px; }
+    #root .rs-card, #root .rs-preview { min-width: 0; padding: 12px; }
+    #root .rs-actions { flex-wrap: wrap; }
+    #root .rs-actions > button { flex: 1 1 100px; }
+    #root .rs-metrics { grid-template-columns: repeat(auto-fit,minmax(min(140px,100%),1fr)); gap: 8px; }
+    #root .rs-metrics > div { padding: 10px; min-width: 0; }
+    #root .rs-metrics strong { font-size: 19px; overflow-wrap: anywhere; }
+    #root .op-dispatch { padding: 0; }
+    #root .op-dp-card { min-width: 0; padding: 12px; }
+    #root .op-dp-step, #root .op-dp-map, #root .op-dp-option { min-width: 0; }
+    #root :is(.ro-table-wrap,.op-dp-table-wrap,.ro-manager-table) { max-width: 100%; width: 100%; overflow-x: auto; }
+    #root .ra-shell { min-width: 0; min-height: 100dvh; height: auto !important; }
+    #root .ra-shell .ra-topbar { position: static !important; justify-content: flex-end; padding: 10px 12px 0 !important; }
+    #root .ra-shell .ra-layout { padding: 12px !important; flex: 1; align-items: flex-start; }
+    #root .ra-shell .ra-auth-area, #root .ra-shell .ra-auth-card { min-width: 0; width: 100%; }
+    #root .ra-shell .ra-auth-card { padding: 12px 8px !important; }
+    #root .ra-shell .ra-input input { font-size: 16px !important; min-height: 44px; }
+    #root .ra-shell .ra-input { min-width: 0; }
+    #root .ra-shell .ra-account-selector { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #root .ra-shell .ra-account-selector > :not(button) { grid-column: 1/-1; }
+    #root .ra-shell .ra-account-selector button { min-height: 44px !important; overflow-wrap: anywhere; }
+    #root .ra-shell .ra-submit { min-height: 48px !important; }
+    #root .ra-shell .ra-footer { flex-wrap: wrap; }
+    #root .ra-driver-header { padding: 10px 12px; gap: 10px; }
+    #root .ra-driver-actions { min-width: 0; gap: 8px; }
+    #root .ra-driver-actions > span { overflow-wrap: anywhere; min-width: 0; }
+    #root .ra-driver-actions > button { min-height: 44px; }
+    #root .dr-dashboard.op-driver { padding: 12px; width: 100%; min-width: 0; }
+    #root .op-dr-dispatch { padding: 12px; min-width: 0; }
+    #root .op-dr-summary { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    #root .op-dr-stat { min-width: 0; }
+    #root .op-dr-stat strong { font-size: clamp(20px,6vw,28px); overflow-wrap: anywhere; }
+    #root .op-dr-details { min-width: 0; padding: 10px; }
+    #root .op-dr-stop { gap: 8px; }
+    #root .op-dr-action { width: 100%; }
 }
-
+@media (max-width: 600px) {
+    #root .ro-content, #root .ro-content:has(.app) { padding: 8px !important; }
+    #root .ro-breadcrumb > svg, #root .ro-breadcrumb > span, #root .ro-theme-selector button span { display: none; }
+    #root .op-dp-stats { grid-template-columns: minmax(0,1fr); }
+    #root .ra-driver-actions { flex: 1 1 100%; justify-content: space-between; }
+    #root .op-dr-stats { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+    #root .op-dr-stat { padding: 10px 6px; }
+}
+@media (max-width: 360px) {
+    #root .app .results .metrics, #root .fleet-results .metrics, #root .ro-stat-grid, #root .ro-manager-stats, #root .rs-metrics { grid-template-columns: minmax(0,1fr) !important; }
+    #root .ro-topbar { gap: 4px; }
+    #root .ro-dashboard .ro-theme-selector button { padding: 0 5px; }
+    #root .op-dr-stats { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+    #root .ro-dashboard > .ro-sidebar { transition: none; }
+}

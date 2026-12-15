@@ -81,6 +81,19 @@ export default function MapView({
     }, []);
 
     useEffect(() => {
+        if (!ready || !container.current || !window.ResizeObserver) return;
+        let frame;
+        const observer = new ResizeObserver(() => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                try { mapRef.current?.resize?.(); } catch { /* SDK handles its own resize if unsupported. */ }
+            });
+        });
+        observer.observe(container.current);
+        return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+    }, [ready]);
+
+    useEffect(() => {
         if (!ready || !mapRef.current) return;
 
         const map = mapRef.current;
@@ -210,7 +223,7 @@ export default function MapView({
             <div
                 id="routeoptima-mappls-main"
                 ref={container}
-                className="map"
+                className="map op-map-canvas"
                 style={{
                     width: "100%",
                     height: "450px",

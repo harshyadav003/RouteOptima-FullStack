@@ -64,6 +64,19 @@ export default function MapplsFleetMap({
     }, [id]);
 
     useEffect(() => {
+        if (!ready || !container.current || !window.ResizeObserver) return;
+        let frame;
+        const observer = new ResizeObserver(() => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                try { mapRef.current?.resize?.(); } catch { /* SDK handles its own resize if unsupported. */ }
+            });
+        });
+        observer.observe(container.current);
+        return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+    }, [ready]);
+
+    useEffect(() => {
         if (!ready || !mapRef.current) return;
 
         const sdk = sdkRef.current;
@@ -200,6 +213,7 @@ export default function MapplsFleetMap({
             <div
                 id={id}
                 ref={container}
+                className="op-map-canvas"
                 style={{
                     width: "100%",
                     height,
