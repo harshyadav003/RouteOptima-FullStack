@@ -1,5 +1,6 @@
-﻿import DispatchMap from "./DispatchMap";
+import DispatchMap from "./DispatchMap";
 import "./dispatch.css";
+import "./DispatchManager.css";
 import { useState, useEffect } from "react";
 import { api } from "./api";
 import AddressSearch from "./AddressSearch";
@@ -111,208 +112,277 @@ export default function DispatchManager({ token }) {
     }
 
     return (
-        <section style={{padding:24}}>
+        <section className="op-dispatch">
 
-            <h1>Dispatch Management</h1>
+            <div className="op-dp-heading">
+                <h1>Dispatch Management</h1>
+                <p>Plan, optimize and manage your delivery operations.</p>
+            </div>
 
-            <h2>1. Select Depot</h2>
+            <div className="op-dp-stats">
+                <div className="op-dp-card">
+                    <span>Pending orders</span>
+                    <strong>{orders.length}</strong>
+                </div>
+                <div className="op-dp-card">
+                    <span>Available vehicles</span>
+                    <strong>{vehicles.length}</strong>
+                </div>
+                <div className="op-dp-card">
+                    <span>Completed dispatches</span>
+                    <strong>
+                        {history.filter(d=>d.status==="completed").length}
+                    </strong>
+                </div>
+            </div>
 
-            <AddressSearch
-                disabled={busy}
-                onSelect={(lat,lng,name)=>{
-                    setDepot({lat,lng,name});
-                    setPreview(null);
-                }}
-            />
+            <div className="op-dp-card op-dp-form">
 
-            <p>{depot?.name || "No depot selected"}</p>
+                <h2>Create dispatch</h2>
 
-            <h2>2. Select Pending Orders</h2>
+                <div className="op-dp-step">
+                    <h3>01. Starting location</h3>
 
-            <p>{orderIds.length}/24 selected</p>
-
-            {!orders.length && <p>No pending orders.</p>}
-
-            {orders.map(order=>(
-                <label key={order._id}
-                    style={{display:"block",padding:8}}>
-
-                    <input
-                        type="checkbox"
-                        checked={orderIds.includes(order._id)}
+                    <AddressSearch
                         disabled={busy}
-                        onChange={()=>toggle(
-                            order._id,setOrderIds,24
-                        )}
+                        onSelect={(lat,lng,name)=>{
+                            setDepot({lat,lng,name});
+                            setPreview(null);
+                        }}
                     />
 
-                    {" "}{order.customerName}
-                    {" - "}{order.address}
-                    {" | Demand: "}{order.demand}
+                    <p className="op-dp-muted">
+                        {depot?.name || "Select your depot location."}
+                    </p>
+                </div>
 
-                </label>
-            ))}
+                <div className="op-dp-grid">
 
-            <h2>3. Select Available Vehicles</h2>
+                    <div className="op-dp-step">
+                        <div className="op-dp-row">
+                            <h3>02. Pending orders</h3>
+                            <small>{orderIds.length}/24 selected</small>
+                        </div>
 
-            <p>{vehicleIds.length}/8 selected</p>
+                        <div className="op-dp-list">
+                            {!orders.length && (
+                                <div className="op-dp-empty">
+                                    <strong>No pending orders</strong>
+                                    <p>Add orders from the Orders section.</p>
+                                </div>
+                            )}
 
-            {!vehicles.length && (
-                <p>No available vehicles with assigned drivers.</p>
-            )}
+                            {orders.map(order=>(
+                                <label className="op-dp-option" key={order._id}>
+                                    <input
+                                        type="checkbox"
+                                        checked={orderIds.includes(order._id)}
+                                        disabled={busy}
+                                        onChange={()=>toggle(
+                                            order._id,setOrderIds,24
+                                        )}
+                                    />
 
-            {vehicles.map(vehicle=>(
-                <label key={vehicle._id}
-                    style={{display:"block",padding:8}}>
+                                    <div>
+                                        <strong>{order.customerName}</strong>
+                                        <small>{order.address}</small>
+                                        <small>Demand: {order.demand}</small>
+                                    </div>
+                                </label>
+                            ))}
+                        </div>
+                    </div>
 
-                    <input
-                        type="checkbox"
-                        checked={vehicleIds.includes(vehicle._id)}
-                        disabled={busy}
-                        onChange={()=>toggle(
-                            vehicle._id,setVehicleIds,8
-                        )}
-                    />
+                    <div className="op-dp-step">
+                        <div className="op-dp-row">
+                            <h3>03. Available vehicles</h3>
+                            <small>{vehicleIds.length}/8 selected</small>
+                        </div>
 
-                    {" "}{vehicle.name}
-                    {" | Capacity: "}{vehicle.capacity}
+                        <div className="op-dp-list">
+                            {!vehicles.length && (
+                                <div className="op-dp-empty">
+                                    <strong>No available vehicles</strong>
+                                    <p>Assign drivers to available vehicles.</p>
+                                </div>
+                            )}
 
-                </label>
-            ))}
+                            {vehicles.map(vehicle=>(
+                                <label className="op-dp-option" key={vehicle._id}>
+                                    <input
+                                        type="checkbox"
+                                        checked={vehicleIds.includes(vehicle._id)}
+                                        disabled={busy}
+                                        onChange={()=>toggle(
+                                            vehicle._id,setVehicleIds,8
+                                        )}
+                                    />
 
-            <button
-                disabled={busy || !depot ||
-                    !orderIds.length || !vehicleIds.length}
-                onClick={()=>optimize()}
-            >
-                {busy?"Processing...":"Generate Dispatch Preview"}
-            </button>
+                                    <div>
+                                        <strong>{vehicle.name}</strong>
+                                        <small>Capacity: {vehicle.capacity}</small>
+                                    </div>
+                                </label>
+                            ))}
+                        </div>
+                    </div>
 
-            {error && <p role="alert" style={{color:"crimson"}}>
-                {error}
-            </p>}
+                </div>
 
-            {message && <p role="status">{message}</p>}
+                <button
+                    className="op-dp-primary"
+                    disabled={busy || !depot ||
+                        !orderIds.length || !vehicleIds.length}
+                    onClick={()=>optimize()}
+                >
+                    {busy?"Processing...":"Generate dispatch preview"}
+                </button>
+
+                {error && (
+                    <p className="op-dp-error" role="alert">{error}</p>
+                )}
+
+                {message && (
+                    <p className="op-dp-success" role="status">{message}</p>
+                )}
+
+            </div>
 
             {preview && (
-                <section>
+                <section className="op-dp-card">
+                    <h2>Optimized dispatch preview</h2>
 
-                    <h2>Optimized Dispatch Preview</h2>
+                    <div className="op-dp-stats">
+                        <div className="op-dp-card">
+                            <span>Total distance</span>
+                            <strong>
+                                {(preview.totalDistanceMeters/1000).toFixed(2)} km
+                            </strong>
+                        </div>
 
-<DispatchMap routes={preview.routes}/>
+                        <div className="op-dp-card">
+                            <span>Vehicles used</span>
+                            <strong>{preview.vehiclesUsed}</strong>
+                        </div>
 
-                    <p>
-                        Total distance: {
-                            (preview.totalDistanceMeters/1000).toFixed(2)
-                        } km
-                    </p>
+                        <div className="op-dp-card">
+                            <span>Unassigned orders</span>
+                            <strong>{preview.unassigned.length}</strong>
+                        </div>
+                    </div>
 
-                    <p>Vehicles used: {preview.vehiclesUsed}</p>
+                    <div className="op-dp-map">
+                        <DispatchMap routes={preview.routes}/>
+                    </div>
 
-                    <p>Unassigned orders: {preview.unassigned.length}</p>
+                    <div className="op-dp-grid">
+                        {preview.routes.filter(
+                            route=>route.deliveries.length
+                        ).map(route=>(
+                            <article className="op-dp-step" key={route.vehicleId}>
 
-                    {preview.routes.filter(
-                        route=>route.deliveries.length
-                    ).map(route=>(
-                        <article key={route.vehicleId}
-                            style={{
-                                border:"1px solid #aaa",
-                                padding:16,
-                                margin:12,
-                                borderRadius:8
-                            }}>
+                                <h3>{route.vehicleName}</h3>
 
-                            <h3>{route.vehicleName}</h3>
+                                <div className="rd-capacity">
+                                    <div className="rd-capacity-heading">
+                                        <span>Capacity utilization</span>
+                                        <strong>
+                                            {route.capacity > 0
+                                                ? Math.round(route.load/route.capacity*100)
+                                                : 0}%
+                                        </strong>
+                                    </div>
 
-                            <div className="rd-capacity">
+                                    <progress
+                                        value={route.load}
+                                        max={route.capacity || 1}
+                                    />
 
-    <div className="rd-capacity-heading">
-        <span>Capacity utilization</span>
-        <strong>
-            {route.capacity > 0
-                ? Math.round(route.load/route.capacity*100)
-                : 0}%
-        </strong>
-    </div>
+                                    <small>
+                                        Load: {route.load} / {route.capacity}
+                                    </small>
+                                </div>
 
-    <progress
-        value={route.load}
-        max={route.capacity || 1}
-    />
+                                <p>
+                                    Distance: {(route.distanceMeters/1000).toFixed(2)} km
+                                </p>
 
-    <small>
-        Load: {route.load} / {route.capacity}
-    </small>
-
-</div>
-
-                            <p>
-                                Distance: {
-                                    (route.distanceMeters/1000).toFixed(2)
-                                } km
-                            </p>
-
-                            <ol>
-                                {route.deliveries.map(order=>(
-                                    <li key={order.orderId}>
-                                        {order.customerName}
-                                        {" - "}{order.address}
-                                    </li>
-                                ))}
-                            </ol>
-
-                        </article>
-                    ))}
+                                <ol className="op-dp-deliveries">
+                                    {route.deliveries.map(order=>(
+                                        <li key={order.orderId}>
+                                            <strong>{order.customerName}</strong>
+                                            <small>{order.address}</small>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </article>
+                        ))}
+                    </div>
 
                     <button
+                        className="op-dp-primary"
                         disabled={busy || !preview.complete}
                         onClick={()=>optimize(true)}
                     >
-                        Confirm Dispatch
+                        Confirm dispatch
                     </button>
 
                     {!preview.complete && (
-                        <p>Add sufficient vehicle capacity before confirming.</p>
+                        <p className="op-dp-error">
+                            Add sufficient vehicle capacity before confirming.
+                        </p>
                     )}
-
                 </section>
             )}
 
-            <h2>Dispatch History</h2>
+            <section className="op-dp-card">
 
-            {!history.length && <p>No dispatches yet.</p>}
+                <div className="op-dp-row">
+                    <h2>Dispatch history</h2>
+                    <small>{history.length} records</small>
+                </div>
 
-            {history.map(dispatch=>(
-                <article key={dispatch._id}
-                    style={{
-                        padding:16,
-                        border:"1px solid #aaa",
-                        marginBottom:12,
-                        borderRadius:8
-                    }}>
+                {!history.length ? (
+                    <div className="op-dp-empty">
+                        <strong>No dispatches yet</strong>
+                        <p>Your dispatch records will appear here.</p>
+                    </div>
+                ) : (
+                    <div className="op-dp-table-wrap">
+                        <table className="op-dp-table">
+                            <thead>
+                                <tr>
+                                    <th>Dispatch ID</th>
+                                    <th>Assignments</th>
+                                    <th>Distance</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
 
-                    <h3>Dispatch #{dispatch._id.slice(-6)}</h3>
-
-                    <span className={`rd-status ${dispatch.status}`}>
-    {dispatch.status}
-</span>
-
-                    <p>Assignments: {dispatch.assignments.length}</p>
-
-                    <p>
-                        Distance: {
-                            (dispatch.totalDistanceMeters/1000).toFixed(2)
-                        } km
-                    </p>
-
-                    <small>
-                        {new Date(dispatch.createdAt).toLocaleString()}
-                    </small>
-
-                </article>
-            ))}
-
+                            <tbody>
+                                {history.map(dispatch=>(
+                                    <tr key={dispatch._id}>
+                                        <td>#{dispatch._id.slice(-6)}</td>
+                                        <td>{dispatch.assignments.length}</td>
+                                        <td>
+                                            {(dispatch.totalDistanceMeters/1000).toFixed(2)} km
+                                        </td>
+                                        <td>
+                                            <span className={`rd-status ${dispatch.status}`}>
+                                                {dispatch.status}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            {new Date(dispatch.createdAt).toLocaleString()}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+            </section>
         </section>
     );
 }
-

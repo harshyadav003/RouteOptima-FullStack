@@ -1,4 +1,5 @@
-﻿import { apiFetch } from "./apiFetch.js";
+import { formatDuration } from "./formatDuration";
+import { apiFetch } from "./apiFetch.js";
 import { useState } from "react";
 import { RefreshCw, Route, Clock } from "lucide-react";
 import MapView from "./MapView";
@@ -144,7 +145,7 @@ export default function DynamicReplan({ assignment }) {
                             <Clock size={18}/>
                             <small>Estimated duration</small>
                             <h2>
-                                {Math.round(result.travelTimeSeconds/60)} min
+                                {formatDuration(result.travelTimeSeconds)}
                             </h2>
                         </article>
 
@@ -177,5 +178,3 @@ export default function DynamicReplan({ assignment }) {
         </div>
     );
 }
-
-

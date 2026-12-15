@@ -1,24 +1,34 @@
-﻿import { apiFetch } from "./apiFetch.js";
+import { apiFetch } from "./apiFetch.js";
+
 export async function api(token, path, method = "GET", body) {
 
-    const response = await apiFetch(`/api${path}`, {
+    let response;
 
-        method,
+    try {
+        response = await apiFetch(`/api${path}`, {
+            method,
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: body ? JSON.stringify(body) : undefined
+        });
+    } catch {
+        throw new Error("Unable to connect. Please check your connection.");
+    }
 
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`
-        },
+    if ([502, 503, 504].includes(response.status)) {
+        throw new Error("Server temporarily unavailable. Please try again.");
+    }
 
-        body: body ? JSON.stringify(body) : undefined
-    });
-
-    const data = await response.json();
+    const data = await response.json().catch(() => null);
 
     if (!response.ok) {
-        throw new Error(data.error || "Request failed");
+        throw new Error(data?.error || "Request failed. Please try again.");
+    }
+
+    if (!data) {
+        throw new Error("Invalid server response. Please try again.");
     }
 
     return data.data;
 }
-

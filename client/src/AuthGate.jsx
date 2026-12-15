@@ -1,4 +1,4 @@
-﻿import { apiFetch } from "./apiFetch.js";
+import { apiFetch } from "./apiFetch.js";
 import { useState, useEffect } from "react";
 import {
     Route, Mail, LockKeyhole, User,
@@ -186,8 +186,8 @@ export default function AuthGate({ children }) {
             }
 
             setUser(data.user);
-            
-            
+
+
 
         }catch(err){
 
@@ -270,8 +270,15 @@ export default function AuthGate({ children }) {
     if(checkingSession){
         return (
             <div className="ra-session-loading">
-                <Route size={36}/>
-                <h2>RouteOptima</h2>
+                <img
+                    src="/logo.png"
+                    alt="OptiPath"
+                    style={{
+                        width: "260px",
+                        height: "auto",
+                        objectFit: "contain"
+                    }}
+                />
                 <LoaderCircle size={24} className="ra-spinner"/>
                 <p>Restoring your workspace...</p>
             </div>
@@ -284,8 +291,8 @@ export default function AuthGate({ children }) {
                 {user.role==="driver" && (
                     <header className="ra-driver-header">
                         <div className="ra-brand">
-                            <Route size={22}/>
-                            <strong>RouteOptima</strong>
+                            <img src="/logo.png" alt="OptiPath" className="op-brand-logo"/>
+                            <strong>OptiPath</strong>
                         </div>
 
                         <div className="ra-driver-actions">
@@ -310,12 +317,12 @@ export default function AuthGate({ children }) {
 
                 <div className="ra-brand">
                     <div className="ra-logo">
-                        <Route size={23}/>
+                        <img src="/logo.png" alt="OptiPath" className="op-brand-logo"/>
                     </div>
 
                     <div>
-                        <strong>RouteOptima</strong>
-                        <small>Intelligent routing platform</small>
+                        <strong>OptiPath</strong>
+                        <small>Find the Better Way.</small>
                     </div>
                 </div>
 
@@ -331,13 +338,13 @@ export default function AuthGate({ children }) {
 
                         <div className="ra-eyebrow">
                             <span className="ra-live-dot"/>
-                            INTELLIGENT ROUTE OPTIMIZATION
+                            INTELLIGENT ROUTE PLANNING
                         </div>
 
                         <h1>
-                            Every journey.
+                            OptiPath
                             <br/>
-                            <span>A smarter route.</span>
+
                         </h1>
 
                         <p>
@@ -345,28 +352,50 @@ export default function AuthGate({ children }) {
                             and manage multiple destinations in one workspace.
                         </p>
 
-                        <RouteVisual/>
+                        <div className="op-key-features">
 
-                        <div className="ra-features">
+    <h3>Key Features</h3>
 
-                            <div>
-                                <Route size={19}/>
-                                <span>Route optimization</span>
-                            </div>
+    <div className="op-feature">
+        <strong>Smart Route Optimization</strong>
+        <p>Find efficient routes between multiple destinations.</p>
+    </div>
 
-                            <div>
-                                <Truck size={19}/>
-                                <span>Fleet management</span>
-                            </div>
+    <div className="op-feature">
+        <strong>Real-World Road Data</strong>
+        <p>Calculate road distances and estimated travel times.</p>
+    </div>
 
-                            <div>
-                                <Package size={19}/>
-                                <span>Multi-stop planning</span>
-                            </div>
+    <div className="op-feature">
+        <strong>Distance & Time Analysis</strong>
+        <p>Compare original and optimized journeys.</p>
+    </div>
 
-                        </div>
+    <div className="op-feature">
+        <strong>Fleet Management</strong>
+        <p>Optimize delivery routes across multiple vehicles.</p>
+    </div>
 
-                    </div>
+    <div className="op-feature">
+        <strong>Driver & Delivery Management</strong>
+        <p>Assign routes and monitor delivery progress.</p>
+    </div>
+
+    <div className="op-feature">
+        <strong>Save & Reuse Routes</strong>
+        <p>Access previously saved route plans.</p>
+    </div>
+
+    <div className="op-demo-note">
+        Interactive portfolio demo
+        | MERN & Optimization Algorithms
+    </div>
+
+</div>
+
+
+
+                </div>
 
                 </div>
 
@@ -390,7 +419,7 @@ export default function AuthGate({ children }) {
 
                             <p>
                                 {register
-                                    ?"Create your RouteOptima account."
+                                    ?"Create your OptiPath account."
                                     :"Sign in to your intelligent routing workspace."}
                             </p>
 
@@ -403,6 +432,9 @@ export default function AuthGate({ children }) {
         <div className="ra-account-selector">
 
             <label>Account type</label>
+<p className="op-driver-note">
+    Drivers can sign in using credentials provided by their business administrator.
+</p>
 
             <button
                 type="button"
@@ -548,7 +580,7 @@ export default function AuthGate({ children }) {
                             <span>
                                 {register
                                     ?"Already have an account?"
-                                    :"New to RouteOptima?"}
+                                    :"New to OptiPath?"}
                             </span>
 
                             <button
@@ -563,7 +595,7 @@ export default function AuthGate({ children }) {
 
                         <div className="ra-security">
                             <ShieldCheck size={16}/>
-                            Account authentication
+                            Portfolio demo - Please use fictional data.
                         </div>
 
                     </div>
@@ -573,17 +605,10 @@ export default function AuthGate({ children }) {
             </div>
 
             <div className="ra-footer">
-                <span>RouteOptima</span>
-                <span>Plan smarter. Travel efficiently.</span>
+                <span>© 2026 OptiPath | Designed by HARSH YADAV</span>
+
             </div>
 
         </div>
     );
 }
-
-
-
-
-
-
-

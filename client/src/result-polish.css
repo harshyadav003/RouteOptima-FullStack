@@ -1,0 +1,256 @@
+.results {
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #94a3b340;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+[data-theme="dark"] .results {
+    background: #111827;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+
+.results .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+}
+
+.results .metrics article {
+    min-width: 0;
+    padding: 20px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+[data-theme="dark"] .results .metrics article {
+    background: #0b1220;
+    border-color: #334155;
+}
+
+.results .metrics small {
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+[data-theme="dark"] .results .metrics small {
+    color: #94a3b8;
+}
+
+.results .metrics h2 {
+    font-size: clamp(19px, 2vw, 28px);
+    font-weight: 700;
+    margin: 10px 0 0;
+    color: #059669;
+    font-variant-numeric: tabular-nums;
+}
+
+.results .sequence {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.results .sequence span {
+    padding: 14px 16px;
+    border-left: 3px solid #10b981;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] .results .sequence span {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+.locations .location {
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.results button,
+.results input {
+    min-height: 40px;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .results {
+        padding: 16px;
+    }
+
+    .results .metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== OPTIPATH AMBIENT DESIGN ===== */
+
+@property --op-border-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes op-ambient-border {
+    from { --op-border-angle: 0deg; }
+    to { --op-border-angle: 360deg; }
+}
+
+[data-theme="dark"] #root .app .results {
+    --result-bg: #090909;
+    --metric-bg: #111111;
+    --result-border: #292929;
+    --result-text: #f5f5f5;
+    --result-muted: #a3a3a3;
+    --result-accent: #34d399;
+
+    border: 1px solid transparent;
+    background:
+        linear-gradient(145deg, #101713, #090909 45%) padding-box,
+        conic-gradient(
+            from var(--op-border-angle),
+            #262626 0%,
+            #262626 65%,
+            #065f46 78%,
+            #34d399 85%,
+            #065f46 92%,
+            #262626 100%
+        ) border-box;
+
+    animation: op-ambient-border 9s linear infinite;
+
+    box-shadow:
+        0 0 35px #10b9810b,
+        0 16px 40px #00000040;
+}
+
+/* Animated metric cards */
+
+[data-theme="dark"] #root .app .results .metrics article {
+    border: 1px solid transparent;
+
+    background:
+        linear-gradient(145deg, #151515, #090909) padding-box,
+        conic-gradient(
+            from var(--op-border-angle),
+            #292929 0%,
+            #292929 72%,
+            #047857 82%,
+            #34d399 90%,
+            #292929 100%
+        ) border-box;
+
+    animation: op-ambient-border 12s linear infinite;
+}
+
+[data-theme="dark"] #root .app .results .metrics article:nth-child(2) {
+    animation-delay: -3s;
+}
+
+[data-theme="dark"] #root .app .results .metrics article:nth-child(3) {
+    animation-delay: -6s;
+}
+
+[data-theme="dark"] #root .app .results .metrics article:nth-child(4) {
+    animation-delay: -9s;
+}
+
+[data-theme="dark"] #root .app .results .metrics article:hover {
+    box-shadow:
+        0 0 24px #10b98120,
+        inset 0 0 20px #10b98106;
+
+    transform: translateY(-3px);
+}
+
+/* Clean typography */
+
+#root .app .results > h2 {
+    font-size: 25px;
+    letter-spacing: -.7px;
+    font-weight: 700;
+}
+
+#root .app .results .metrics h2 {
+    font-size: clamp(22px, 1.8vw, 30px);
+    letter-spacing: -.6px;
+}
+
+[data-theme="dark"] #root .app .results .metrics article:nth-child(2) h2,
+[data-theme="dark"] #root .app .results .metrics article:nth-child(4) h2 {
+    color: #34d399;
+}
+
+/* Black journey cards */
+
+[data-theme="dark"] #root .app .results .sequence {
+    background: #0d0d0d;
+    border: 1px solid #262626;
+}
+
+[data-theme="dark"] #root .app .results .sequence span {
+    background: #141414;
+    border-left: 3px solid #10b981;
+    color: #eeeeee;
+    transition: background .2s, box-shadow .2s;
+}
+
+[data-theme="dark"] #root .app .results .sequence span:hover {
+    background: #101d17;
+    box-shadow: 0 0 18px #10b98112;
+}
+
+/* Save button */
+
+#root .app .results button:not(:disabled) {
+    background: linear-gradient(135deg, #059669, #047857);
+    color: #ffffff;
+    transition: box-shadow .2s, transform .2s;
+}
+
+#root .app .results button:not(:disabled):hover {
+    box-shadow: 0 0 22px #10b98145;
+    transform: translateY(-1px);
+}
+
+/* Ambient map frame */
+
+[data-theme="dark"] #root .app .ro-mappls-shell {
+    border: 1px solid transparent;
+
+    background:
+        linear-gradient(#090909, #090909) padding-box,
+        conic-gradient(
+            from var(--op-border-angle),
+            #262626 0%,
+            #262626 70%,
+            #047857 82%,
+            #34d399 90%,
+            #262626 100%
+        ) border-box;
+
+    animation: op-ambient-border 12s linear infinite;
+}
+
+/* Accessible reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    #root .app .results,
+    #root .app .results .metrics article,
+    #root .app .ro-mappls-shell {
+        animation: none !important;
+        transition: none !important;
+    }
+}

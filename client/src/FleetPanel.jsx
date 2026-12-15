@@ -1,7 +1,9 @@
-﻿import { apiFetch } from "./apiFetch.js";
-import { setupMap } from "./mapTools";
+import { formatDuration } from "./formatDuration";
+import MapplsFleetMap from "./MapplsFleetMap";
+import { apiFetch } from "./apiFetch.js";
+
 import { useState, useEffect, useRef } from "react";
-import L from "leaflet";
+
 
 const COLORS = [
     "#2563eb", "#16a34a", "#dc2626", "#9333ea",
@@ -9,84 +11,25 @@ const COLORS = [
 ];
 
 function FleetMap({ points, result }) {
-    const container = useRef(null);
+    const routes = result.routes.map(vehicle => ({
+        ...vehicle,
+        stops: vehicle.route
+            .slice(1, -1)
+            .map(index => points[index])
+            .filter(Boolean)
+    }));
 
-    useEffect(() => {
-        const map = L.map(container.current)
-            .setView([52.52, 13.40], 12);
+    const markers = [
+        { ...points[0], label: "S", color: "#047857" },
+        ...result.unassigned.map(index => ({
+            ...points[index],
+            label: "!",
+            color: "#f59e0b"
+        }))
+    ];
 
-        setupMap(map);
-
-        const layers = L.featureGroup().addTo(map);
-
-        result.routes.forEach((vehicle, index) => {
-            const color = COLORS[index];
-
-            if (vehicle.geometry) {
-                L.geoJSON(vehicle.geometry, {
-                    style: {
-                        color,
-                        weight: 5,
-                        opacity: 0.85
-                    }
-                }).addTo(layers);
-            }
-
-            vehicle.route.slice(1, -1).forEach((stop, order) => {
-                const point = points[stop];
-
-                L.circleMarker([point.lat, point.lng], {
-                    radius: 9,
-                    color: "white",
-                    weight: 2,
-                    fillColor: color,
-                    fillOpacity: 1
-                })
-                .bindTooltip(
-                    `V${index + 1} - Stop ${order + 1}`,
-                    { permanent: true }
-                )
-                .addTo(layers);
-            });
-        });
-
-        const depot = points[0];
-
-        L.circleMarker([depot.lat, depot.lng], {
-            radius: 12,
-            color: "white",
-            weight: 3,
-            fillColor: "#111827",
-            fillOpacity: 1
-        })
-        .bindTooltip("Depot", { permanent: true })
-        .addTo(layers);
-
-        result.unassigned.forEach(index => {
-            const point = points[index];
-
-            L.circleMarker([point.lat, point.lng], {
-                radius: 10,
-                color: "#f59e0b",
-                weight: 3,
-                fillOpacity: 0.5
-            })
-            .bindTooltip("Unassigned")
-            .addTo(layers);
-        });
-
-        map.fitBounds(layers.getBounds(), {
-            padding: [40, 40],
-            maxZoom: 15
-        });
-
-        return () => map.remove();
-
-    }, [points, result]);
-
-    return <div ref={container} className="map" />;
+    return <MapplsFleetMap routes={routes} markers={markers}/>;
 }
-
 export default function FleetPanel({ points, disabled }) {
     const [capacities, setCapacities] =
         useState(["30", "25"]);
@@ -319,7 +262,7 @@ export default function FleetPanel({ points, disabled }) {
                             <p>
                                 Estimated Driving Time:
                                 {" "}
-                                {(vehicle.travelTimeSeconds / 60).toFixed(2)} min
+                                {formatDuration(vehicle.travelTimeSeconds)}
                             </p>
 
                             <p>
@@ -356,5 +299,3 @@ export default function FleetPanel({ points, disabled }) {
         </section>
     );
 }
-
-

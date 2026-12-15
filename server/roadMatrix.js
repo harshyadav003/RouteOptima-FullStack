@@ -1,51 +1,68 @@
-﻿const { validateMatrix } = require("../engine/routeUtils");
+const { validateMatrix } = require("../engine/routeUtils");
 
 async function getRoadMatrix(locations) {
     if (!Array.isArray(locations) ||
-        locations.length < 2 || locations.length > 25) {
+        locations.length < 2 ||
+        locations.length > 25) {
         throw new Error("Provide 2 to 25 locations");
     }
 
-    for (const point of locations) {
-        if (!point ||
-            !Number.isFinite(point.lat) ||
-            !Number.isFinite(point.lng) ||
-            Math.abs(point.lat) > 90 ||
-            Math.abs(point.lng) > 180) {
+    const key = process.env.MAPPLS_API_KEY;
+
+    if (!key) {
+        throw new Error("Mappls API key missing");
+    }
+
+    for (const p of locations) {
+        if (!p ||
+            !Number.isFinite(p.lat) ||
+            !Number.isFinite(p.lng) ||
+            Math.abs(p.lat) > 90 ||
+            Math.abs(p.lng) > 180) {
             throw new Error("Invalid coordinates");
         }
     }
 
     const coordinates = locations
-        .map(point => `${point.lng},${point.lat}`)
+        .map(p => `${p.lng},${p.lat}`)
         .join(";");
 
-    const url =
-        `https://router.project-osrm.org/table/v1/driving/${coordinates}` +
-        "?annotations=distance,duration";
+    const indexes = locations
+        .map((_, i) => i)
+        .join(";");
+
+    const url = new URL(
+        `https://route.mappls.com/route/dm/distance_matrix/driving/${coordinates}`
+    );
+
+    url.searchParams.set("access_token", key);
+    url.searchParams.set("sources", indexes);
+    url.searchParams.set("destinations", indexes);
 
     const response = await fetch(url, {
-        signal: AbortSignal.timeout(20000),
-        headers: {
-            "User-Agent": "RouteOptima-Development/1.0"
-        }
+        signal: AbortSignal.timeout(20000)
     });
 
     if (!response.ok) {
-        throw new Error(`Routing API error: ${response.status}`);
+        throw new Error(`Mappls Matrix HTTP ${response.status}`);
     }
 
-    const data = await response.json();
+    const body = await response.json();
+    const data = body.results;
 
-    if (data.code !== "Ok") {
-        throw new Error(data.message || data.code);
+    if (data?.code !== "Ok") {
+        throw new Error("Invalid Mappls matrix response");
     }
 
     validateMatrix(data.distances, 0);
     validateMatrix(data.durations, 0);
 
-    if (data.distances.length !== locations.length ||
-        data.durations.length !== locations.length) {
+    const n = locations.length;
+
+    if (data.distances.length !== n ||
+        data.durations.length !== n ||
+        data.distances.some(row => row.length !== n) ||
+        data.durations.some(row => row.length !== n)) {
         throw new Error("Unexpected matrix size");
     }
 

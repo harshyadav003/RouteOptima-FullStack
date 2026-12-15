@@ -1,4 +1,7 @@
-﻿import { apiFetch } from "./apiFetch.js";
+import "./responsive-pro.css";
+import "./result-polish.css";
+import { formatDuration } from "./formatDuration";
+import { apiFetch } from "./apiFetch.js";
 import { useEffect as useRestoreEffect } from "react";
 import SavePlan from "./SavePlan.jsx";
 import SavedPlans from "./SavedPlans.jsx";
@@ -164,7 +167,7 @@ export default function App({ auth, workspace = "personal", restoredPlan, onPlan
         <div className="app">
             <header>
                 <div>
-                    <h1>RouteOptima</h1>
+                    <h1>OptiPath</h1>
                     <p>Intelligent Route Optimization Platform</p>
                 </div>
                 <span className="tag">Route Planner</span>
@@ -232,13 +235,13 @@ export default function App({ auth, workspace = "personal", restoredPlan, onPlan
                                 </p>
 
                                 <p>
-                                    Objective savings: {
+                                    Selected objective savings: {
                                         result.objectiveSavingsPercentage.toFixed(2)
                                     }%
                                 </p>
 
                                 <p>
-                                    Distance savings: {
+                                    Distance savings (negative = increase): {
                                         result.savingsPercentage.toFixed(2)
                                     }%
                                 </p>
@@ -333,14 +336,12 @@ export default function App({ auth, workspace = "personal", restoredPlan, onPlan
                                         .toFixed(2)} km</h2>
                                 </article>
                                 <article>
-                                    <small>Distance saved</small>
-                                    <h2>{result.savingsPercentage
-                                        .toFixed(2)}%</h2>
+                                    <small>{result.savingsPercentage < 0 ? "Distance increased" : "Distance saved"}</small>
+                                    <h2 style={{color: result.savingsPercentage < 0 ? "#d97706" : "#10b981"}}>{Math.abs(result.savingsPercentage).toFixed(2)}%</h2>
                                 </article>
                                 <article>
                                     <small>Estimated travel time</small>
-                                    <h2>{(result.travelTimeSeconds / 60)
-                                        .toFixed(2)} min</h2>
+                                    <h2>{formatDuration(result.travelTimeSeconds)}</h2>
                                 </article>
                             </div>
 
@@ -376,16 +377,3 @@ export default function App({ auth, workspace = "personal", restoredPlan, onPlan
         </div>
     );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,13 +1,16 @@
-﻿async function getRoadGeometry(stops) {
+async function getRoadGeometry(stops) {
     const coordinates = stops
         .map(point => `${point.lng},${point.lat}`)
         .join(";");
 
     const url =
-        `https://router.project-osrm.org/route/v1/driving/${coordinates}` +
-        "?overview=full&geometries=geojson&steps=false&continue_straight=false";
+        `https://route.mappls.com/route/direction/route_adv/driving/${coordinates}` +
+        "?overview=full&geometries=geojson&steps=false";
 
-    const response = await fetch(url, {
+    const key = process.env.MAPPLS_API_KEY;
+    if (!key) throw new Error("Mappls API key missing");
+
+    const response = await fetch(url + "&access_token=" + encodeURIComponent(key), {
         signal: AbortSignal.timeout(20000)
     });
 

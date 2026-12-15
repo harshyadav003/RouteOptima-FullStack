@@ -1,4 +1,5 @@
-﻿import { apiFetch } from "./apiFetch.js";
+import { formatDuration } from "./formatDuration";
+import { apiFetch } from "./apiFetch.js";
 import { useState, useEffect } from "react";
 import {
     Bookmark, Search, Route, Clock, MapPin,
@@ -172,7 +173,7 @@ export default function SavedPlans({ token, onReuse }) {
                             <small>Estimated time</small>
                             <strong>
                                 {Number.isFinite(result?.travelTimeSeconds)
-                                    ?`${Math.round(result.travelTimeSeconds/60)} min`
+                                    ?`${formatDuration(result.travelTimeSeconds)}`
                                     :"Unavailable"}
                             </strong>
                         </div>
@@ -303,4 +304,3 @@ export default function SavedPlans({ token, onReuse }) {
         </div>
     );
 }
-

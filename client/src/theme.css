@@ -1,4 +1,4 @@
-﻿:root,
+:root,
 :root[data-theme="dark"] {
     --ro-bg: #090909;
     --ro-sidebar: #101010;
@@ -56,4 +56,386 @@
 
 .ro-theme-selector button:hover {
     background: var(--ro-hover);
+}
+
+/* OptiPath branding */
+
+.ra-logo {
+    background: transparent !important;
+    border: none !important;
+    width: 56px;
+    height: 56px;
+    perspective: 800px;
+}
+
+.op-brand-logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    animation: optipathFlip 8s infinite;
+}
+
+@keyframes optipathFlip {
+    0%, 75% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+.op-demo {
+    overflow: hidden;
+    border: 1px solid rgba(160,160,160,0.2);
+    border-radius: 16px;
+    background: #080808;
+}
+
+.op-demo video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: contain;
+}
+
+.op-demo-caption {
+    padding: 14px;
+    text-align: center;
+    font-size: 13px;
+    color: #a1a1aa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .op-brand-logo {
+        animation: none;
+    }
+}
+
+
+.op-key-features {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.op-key-features h3 {
+    font-size: 17px;
+    margin: 0 0 4px;
+}
+
+.op-feature {
+    padding: 4px 0 4px 14px;
+    border-left: 2px solid #10b981;
+}
+
+.op-feature strong {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.op-feature p {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    margin: 4px 0 0 !important;
+    opacity: 0.75;
+}
+
+.op-demo-note {
+    font-size: 12px;
+    opacity: 0.65;
+    padding-top: 14px;
+    border-top: 1px solid rgba(150,150,150,0.2);
+}
+
+
+/* OptiPath - Minimal Authentication Layout */
+
+.ra-shell {
+    min-height: 100vh;
+}
+
+.ra-showcase {
+    display: none !important;
+}
+
+.ra-layout {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 20px;
+    background: var(--bg);
+}
+
+.ra-auth-area {
+    width: 100%;
+    max-width: 460px;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+.ra-auth-card {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+    padding: 28px;
+    box-sizing: border-box;
+    border: 1px solid rgba(150,150,150,0.20);
+    border-radius: 18px;
+}
+
+.ra-auth-card::before {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    background: url("/logo.png") center / contain no-repeat;
+}
+
+.ra-auth-heading {
+    text-align: center;
+}
+
+.ra-auth-heading .ra-eyebrow {
+    display: none;
+}
+
+.ra-topbar {
+    padding: 14px 24px !important;
+}
+
+.ra-footer {
+    justify-content: center !important;
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    .ra-layout {
+        padding: 20px 14px;
+    }
+
+    .ra-auth-card {
+        padding: 22px;
+    }
+}
+
+
+/* OptiPath - Compact Authentication */
+
+.ra-shell {
+    min-height: 100dvh !important;
+    display: flex !important;
+    flex-direction: column;
+    position: relative;
+}
+
+.ra-topbar {
+    position: absolute !important;
+    top: 14px;
+    right: 20px;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    z-index: 10;
+}
+
+.ra-topbar .ra-brand {
+    display: none !important;
+}
+
+.ra-layout {
+    flex: 1;
+    min-height: 0 !important;
+    padding: 60px 16px 16px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+.ra-auth-area {
+    width: 100%;
+    max-width: 420px !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+}
+
+.ra-auth-card {
+    width: 100%;
+    max-width: 420px !important;
+    padding: 18px 24px !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.ra-auth-card::before {
+    width: 72px !important;
+    height: 72px !important;
+    margin: 0 auto 10px !important;
+    animation: optipathFlip 8s infinite;
+}
+
+.ra-auth-heading {
+    margin-bottom: 16px !important;
+}
+
+.ra-auth-heading h2 {
+    font-size: 25px !important;
+    margin: 0 0 6px !important;
+}
+
+.ra-auth-heading p {
+    font-size: 13px !important;
+    margin: 0 !important;
+}
+
+.ra-form {
+    gap: 12px !important;
+}
+
+.ra-field {
+    gap: 6px !important;
+    font-size: 13px !important;
+}
+
+.ra-input {
+    min-height: 42px !important;
+    padding: 0 12px !important;
+}
+
+.ra-input input {
+    height: 42px !important;
+    font-size: 14px !important;
+    padding-block: 0 !important;
+}
+
+.ra-account-selector {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px !important;
+}
+
+.ra-account-selector > label {
+    grid-column: 1 / -1;
+    font-size: 13px;
+}
+
+.ra-account-selector button {
+    padding: 10px !important;
+    min-height: 0 !important;
+}
+
+.ra-account-selector strong {
+    font-size: 13px !important;
+}
+
+.ra-account-selector small {
+    display: none !important;
+}
+
+.ra-submit {
+    min-height: 44px !important;
+    padding: 10px !important;
+}
+
+.ra-switch {
+    margin-top: 14px !important;
+    font-size: 13px !important;
+}
+
+.ra-security {
+    margin-top: 12px !important;
+    padding-top: 12px !important;
+    font-size: 11px !important;
+}
+
+.ra-footer {
+    padding: 12px 16px !important;
+    border: none !important;
+    background: transparent !important;
+    font-size: 11px !important;
+    text-align: center;
+    justify-content: center !important;
+}
+
+@media (max-height: 800px) {
+    .ra-auth-card::before {
+        width: 56px !important;
+        height: 56px !important;
+    }
+
+    .ra-form {
+        gap: 8px !important;
+    }
+
+    .ra-layout {
+        padding-top: 50px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ra-auth-card::before {
+        animation: none !important;
+    }
+}
+
+
+.op-driver-note {
+    grid-column: 1 / -1;
+    font-size: 11px;
+    line-height: 1.5;
+    opacity: 0.7;
+    margin: 0;
+}
+
+
+/* OptiPath dashboard branding */
+
+.ro-logo {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.op-dashboard-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.op-loading-logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    animation: optipathFlip 8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .op-loading-logo {
+        animation: none;
+    }
+}
+
+/* Light-only ambient canvas; original dark styles and control palette retained. */
+:root[data-theme="light"] {
+    --op-light-glow: radial-gradient(ellipse at 93% 5%, rgba(169,139,220,.48), transparent 62%),
+        radial-gradient(ellipse at 8% 95%, rgba(187,165,229,.36), transparent 58%),
+        radial-gradient(ellipse at 48% 45%, rgba(211,203,242,.20), transparent 75%);
+}
+:root[data-theme="light"] #root,
+:root[data-theme="light"] .ro-dashboard,
+:root[data-theme="light"] .ra-shell {
+    background: var(--op-light-glow), var(--ro-bg) !important;
+    background-attachment: fixed !important;
+}
+:root[data-theme="light"] .ro-content .app,
+:root[data-theme="light"] .ra-layout,
+:root[data-theme="light"] .ra-auth-area,
+:root[data-theme="light"] .dr-dashboard.op-driver {
+    background: transparent !important;
+}
+:root[data-theme="light"] body:has(.op-driver) {
+    background: var(--ro-bg) !important;
 }

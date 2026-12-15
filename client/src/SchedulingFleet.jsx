@@ -1,7 +1,9 @@
-﻿import { apiFetch } from "./apiFetch.js";
-import { setupMap } from "./mapTools";
+import { formatDuration } from "./formatDuration";
+import MapplsFleetMap from "./MapplsFleetMap";
+import { apiFetch } from "./apiFetch.js";
+
 import { useState, useEffect, useRef } from "react";
-import L from "leaflet";
+
 import FleetPanel from "./FleetPanel";
 
 const colors = [
@@ -24,53 +26,8 @@ function clock(value) {
 }
 
 function ScheduleMap({routes}) {
-    const ref = useRef(null);
-
-    useEffect(()=>{
-        const map = L.map(ref.current);
-
-        setupMap(map);
-
-        const layers = L.featureGroup().addTo(map);
-
-        routes.forEach((v,i)=>{
-            if (!v.geometry) return;
-
-            L.geoJSON(v.geometry,{
-                style:{
-                    color:colors[i%colors.length],
-                    weight:5,
-                    opacity:0.85
-                }
-            }).addTo(layers);
-        });
-
-        const bounds = layers.getBounds();
-
-        if (bounds.isValid()) {
-            map.fitBounds(bounds,{
-                padding:[30,30],
-                maxZoom:15
-            });
-        } else {
-            map.setView([0,0],2);
-        }
-
-        return ()=>map.remove();
-    },[routes]);
-
-    return (
-        <div
-            ref={ref}
-            style={{
-                height:400,
-                borderRadius:12,
-                marginTop:16
-            }}
-        />
-    );
+    return <MapplsFleetMap routes={routes} height={400}/>;
 }
-
 function SchedulePanel({points}) {
     const [start,setStart] = useState("09:00");
     const [end,setEnd] = useState("18:00");
@@ -381,9 +338,7 @@ function SchedulePanel({points}) {
                             </p>
 
                             <p>
-                                Driving: {
-                                    (v.travelTimeSeconds/60).toFixed(1)
-                                } min
+                                Driving: {formatDuration(v.travelTimeSeconds)}
                             </p>
 
                             {v.geometryWarning && (
@@ -458,5 +413,3 @@ export default function SchedulingFleet(props) {
         </>
     );
 }
-
-

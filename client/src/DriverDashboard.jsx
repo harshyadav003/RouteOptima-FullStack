@@ -1,5 +1,6 @@
-﻿import DynamicReplan from "./DynamicReplan";
+import DynamicReplan from "./DynamicReplan";
 import "./driver.css";
+import "./DriverWorkspace.css";
 import { useState, useEffect } from "react";
 import { api } from "./api";
 
@@ -57,141 +58,193 @@ export default function DriverDashboard({ auth }) {
     const orders = assignments.flatMap(a=>a.orders);
 
     return (
-        <section className="dr-dashboard">
+        <section className="dr-dashboard op-driver">
 
-            <small className="dr-eyebrow">DRIVER WORKSPACE</small><h1>Assigned journeys</h1>
+            <div className="op-dr-heading">
+                <div>
+                    <small className="dr-eyebrow">DRIVER WORKSPACE</small>
+                    <h1>Assigned journeys</h1>
+                    <p>Welcome, {auth.user.name}</p>
+                </div>
 
-            <p>Welcome, {auth.user.name}</p>
+                <button
+                    className="op-dr-refresh"
+                    disabled={busy}
+                    onClick={async()=>{
+                        setBusy(true);
+                        setError("");
 
-            <div style={{
-                display:"flex",
-                flexWrap:"wrap",
-                gap:24
-            }}>
-                <article>
-                    <small>Assigned Deliveries</small>
-                    <h2>{orders.filter(o=>o.status==="assigned").length}</h2>
-                </article>
-
-                <article>
-                    <small>In Transit</small>
-                    <h2>{orders.filter(o=>o.status==="in-transit").length}</h2>
-                </article>
-
-                <article>
-                    <small>Delivered</small>
-                    <h2>{orders.filter(o=>o.status==="delivered").length}</h2>
-                </article>
+                        try{
+                            await load();
+                        }catch(err){
+                            setError(err.message);
+                        }finally{
+                            setBusy(false);
+                        }
+                    }}
+                >
+                    {busy?"Refreshing...":"Refresh deliveries"}
+                </button>
             </div>
 
-            <button disabled={busy} onClick={async()=>{
+            <div className="op-dr-stats">
+                {[
+                    ["Assigned","assigned"],
+                    ["In transit","in-transit"],
+                    ["Delivered","delivered"]
+                ].map(([label,status])=>(
+                    <div className="op-dr-stat" key={status}>
+                        <small>{label}</small>
+                        <strong>
+                            {orders.filter(o=>o.status===status).length}
+                        </strong>
+                    </div>
+                ))}
+            </div>
 
-                setBusy(true);
-                setError("");
-
-                try{
-                    await load();
-                }catch(err){
-                    setError(err.message);
-                }finally{
-                    setBusy(false);
-                }
-
-            }}>
-                Refresh Deliveries
-            </button>
-
-            {error && <p role="alert" style={{color:"crimson"}}>
-                {error}
-            </p>}
-
-            {message && <p role="status">{message}</p>}
-
-            {!assignments.length && (
-                <p>No deliveries assigned yet.</p>
+            {error && (
+                <p className="op-dr-error" role="alert">{error}</p>
             )}
 
-            {assignments.map(assignment=>(
-                <article key={assignment.assignmentId}
-                    style={{
-                        border:"1px solid #aaa",
-                        padding:20,
-                        marginTop:20,
-                        borderRadius:10
-                    }}>
+            {message && (
+                <p className="op-dr-success" role="status">{message}</p>
+            )}
 
-                    <h2>
-                        Dispatch #{assignment.dispatchId.slice(-6)}
-                    </h2>
+            {!assignments.length && !error && (
+                <div className="op-dr-empty">
+                    <h3>No assigned journeys</h3>
+                    <p>Your assigned delivery routes will appear here.</p>
+                </div>
+            )}
 
-                    <p>Status: {assignment.status}</p>
+            {assignments.map(assignment=>{
 
-                    <p>
-                        Estimated route distance: {
-                            (assignment.distanceMeters/1000).toFixed(2)
-                        } km
-                    </p>
+                const completed = assignment.orders.filter(
+                    o=>o.status==="delivered"
+                ).length;
 
-                    <DynamicReplan
-    key={JSON.stringify(assignment.orders.map(o=>[o._id,o.status]))}
-    assignment={assignment}
-/>
+                const total = assignment.orders.length;
 
-{assignment.orders.map((order,index)=>(
-                        <div key={order._id} style={{
-                            padding:16,
-                            borderBottom:"1px solid #ccc"
-                        }}>
+                return (
+                    <article
+                        className="op-dr-dispatch"
+                        key={assignment.assignmentId}
+                    >
 
-                            <h3>
-                                Stop {index+1}: {order.customerName}
-                            </h3>
+                        <div className="op-dr-row">
+                            <h2>
+                                Dispatch #{assignment.dispatchId.slice(-6)}
+                            </h2>
 
-                            <p>{order.address}</p>
+                            <span className={`dr-status ${assignment.status}`}>
+                                {assignment.status}
+                            </span>
+                        </div>
 
-                            <p>Demand: {order.demand}</p>
-
-                            <span className={`dr-status ${order.status}`}>{order.status}</span>
-
-                            {order.status==="assigned" && (
-                                <button
-                                    disabled={busy}
-                                    onClick={()=>update(
-                                        assignment.dispatchId,
-                                        order._id,
-                                        "start"
-                                    )}
-                                >
-                                    Start Delivery
-                                </button>
-                            )}
-
-                            {order.status==="in-transit" && (
-                                <button
-                                    disabled={busy}
-                                    onClick={()=>update(
-                                        assignment.dispatchId,
-                                        order._id,
-                                        "complete"
-                                    )}
-                                >
-                                    Mark Delivered
-                                </button>
-                            )}
-
-                            {order.status==="delivered" && (
-                                <strong style={{color:"green"}}>
-                                    Delivery Completed
+                        <div className="op-dr-summary">
+                            <div>
+                                <small>Estimated distance</small>
+                                <strong>
+                                    {(assignment.distanceMeters/1000).toFixed(2)} km
                                 </strong>
+                            </div>
+
+                            <div>
+                                <small>Completed stops</small>
+                                <strong>{completed} / {total}</strong>
+                            </div>
+                        </div>
+
+                        <progress
+                            className="op-dr-progress"
+                            value={completed}
+                            max={total || 1}
+                            aria-label="Delivery progress"
+                        />
+
+                        <DynamicReplan
+                            key={JSON.stringify(
+                                assignment.orders.map(o=>[o._id,o.status])
                             )}
+                            assignment={assignment}
+                        />
+
+                        <h3 className="op-dr-section-title">
+                            Delivery stops
+                        </h3>
+
+                        <div className="op-dr-timeline">
+
+                            {assignment.orders.map((order,index)=>(
+                                <div className="op-dr-stop" key={order._id}>
+
+                                    <div className={
+                                        "op-dr-number " +
+                                        (order.status==="delivered"?"done":"")
+                                    }>
+                                        {order.status==="delivered"?"✓":index+1}
+                                    </div>
+
+                                    <div className="op-dr-details">
+
+                                        <div className="op-dr-row">
+                                            <h3>{order.customerName}</h3>
+
+                                            <span className={`dr-status ${order.status}`}>
+                                                {order.status}
+                                            </span>
+                                        </div>
+
+                                        <p>{order.address}</p>
+                                        <small>Demand: {order.demand}</small>
+
+                                        {order.status==="assigned" && (
+                                            <button
+                                                className="op-dr-action"
+                                                disabled={busy}
+                                                onClick={()=>update(
+                                                    assignment.dispatchId,
+                                                    order._id,
+                                                    "start"
+                                                )}
+                                            >
+                                                Start delivery
+                                            </button>
+                                        )}
+
+                                        {order.status==="in-transit" && (
+                                            <button
+                                                className="op-dr-action"
+                                                disabled={busy}
+                                                onClick={()=>update(
+                                                    assignment.dispatchId,
+                                                    order._id,
+                                                    "complete"
+                                                )}
+                                            >
+                                                Mark delivered
+                                            </button>
+                                        )}
+
+                                        {order.status==="delivered" && (
+                                            <small className="op-dr-success">
+                                                Delivery completed
+                                            </small>
+                                        )}
+
+                                    </div>
+                                </div>
+                            ))}
 
                         </div>
-                    ))}
+                    </article>
+                );
+            })}
 
-                </article>
-            ))}
+            <footer className="op-dr-footer">
+                © 2026 OptiPath | Designed by HARSH YADAV
+            </footer>
 
         </section>
     );
 }
-

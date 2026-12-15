@@ -1,4 +1,4 @@
-﻿# Dependencies
+# Dependencies
 node_modules/
 
 # Environment and secrets
@@ -24,3 +24,20 @@ Thumbs.db
 
 # Local demo seed
 scripts/seedDemo.js
+
+client/.env.local
+
+# Local development backups
+*.bak
+*.backup
+*.before-fix
+*-backup
+client/src_backup_google/
+OptiPath-Frontend.zip
+client/google-test.html
+startup-check.cjs
+
+# Environment credentials
+.env
+.env.*
+!.env.example

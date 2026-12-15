@@ -1,13 +1,16 @@
-﻿async function getAlternatives(locations, fetcher = fetch) {
+async function getAlternatives(locations, fetcher = fetch) {
     const coordinates = locations
         .map(p => `${p.lng},${p.lat}`)
         .join(";");
 
     const url =
-        `https://router.project-osrm.org/route/v1/driving/${coordinates}` +
+        `https://route.mappls.com/route/direction/route_adv/driving/${coordinates}` +
         "?alternatives=true&overview=full&geometries=geojson&steps=false";
 
-    const response = await fetcher(url, {
+    const key = process.env.MAPPLS_API_KEY;
+    if (!key) throw new Error("Mappls API key missing");
+
+    const response = await fetcher(url + "&access_token=" + encodeURIComponent(key), {
         signal: AbortSignal.timeout(20000)
     });
 

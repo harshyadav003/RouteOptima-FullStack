@@ -1,4 +1,4 @@
-﻿import React, { Suspense, lazy } from "react";
+import React, { Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
 
 import {
@@ -11,7 +11,6 @@ import {
 import AuthGate from "./AuthGate.jsx";
 import { ThemeProvider } from "./ThemeContext.jsx";
 
-import "leaflet/dist/leaflet.css";
 import "./index.css";
 import "./theme.css";
 import "./dashboard.css";
@@ -38,7 +37,7 @@ function ProtectedWorkspace({auth}) {
     return (
         <Suspense fallback={
             <div className="ra-session-loading">
-                <h2>RouteOptima</h2>
+                <img src="/logo.png" alt="OptiPath" className="op-loading-logo"/>
                 <p>Loading workspace...</p>
             </div>
         }>
@@ -78,7 +77,7 @@ function ProtectedWorkspace({auth}) {
 }
 
 createRoot(document.getElementById("root")).render(
-    <React.StrictMode>
+
         <BrowserRouter>
             <ThemeProvider>
                 <AuthGate>
@@ -86,5 +85,5 @@ createRoot(document.getElementById("root")).render(
                 </AuthGate>
             </ThemeProvider>
         </BrowserRouter>
-    </React.StrictMode>
+
 );

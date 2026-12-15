@@ -1,4 +1,4 @@
-﻿import { cloneElement } from "react";
+import { cloneElement } from "react";
 import { useState } from "react";
 
 import {
@@ -44,7 +44,7 @@ export default function BusinessDashboard({auth,children}) {
         ? personalTabs
         : businessTabs;
 
-    
+
 
     return (
         <div className={`ro-dashboard ${collapsed?"ro-collapsed":""}`}>
@@ -53,16 +53,16 @@ export default function BusinessDashboard({auth,children}) {
 
                 <div className="ro-brand">
                     <div className="ro-logo">
-                        <Route size={23}/>
+                        <img src="/logo.png" alt="OptiPath" className="op-dashboard-logo"/>
                     </div>
 
                     <div className="ro-brand-text">
-                        <strong>RouteOptima</strong>
+                        <strong>OptiPath</strong>
                         <small>Intelligent routing</small>
                     </div>
                 </div>
 
-                
+
 
                 <div className="ro-nav-label">
                     {workspace==="personal"
@@ -183,7 +183,3 @@ export default function BusinessDashboard({auth,children}) {
         </div>
     );
 }
-
-
-
-

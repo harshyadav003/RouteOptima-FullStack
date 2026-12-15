@@ -1,0 +1,91 @@
+.ro-mappls-shell {
+    position: relative;
+    width: 100%;
+    padding: 14px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 30px #0f172a0d;
+    color: #0f172a;
+}
+
+.ro-mappls-shell .map {
+    height: clamp(400px, 58vh, 720px) !important;
+    border-radius: 14px !important;
+    overflow: hidden;
+}
+
+.ro-mappls-shell::before {
+    content: "RouteOptima | Interactive Route Map";
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.ro-mappls-shell [role="alert"] {
+    padding: 12px;
+    border-radius: 8px;
+    color: #dc2626;
+    background: #ef444414;
+}
+
+.address-search {
+    position: relative;
+}
+
+.address-search input {
+    box-sizing: border-box;
+    min-height: 44px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0f172a;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.address-search input:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px #10b98125;
+}
+
+.address-search button:hover {
+    background: #10b98115 !important;
+}
+
+.address-search button:focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: -2px;
+}
+
+[data-theme="dark"] .ro-mappls-shell,
+.dark .ro-mappls-shell {
+    background: #101c19;
+    border-color: #263b34;
+    color: #e2e8f0;
+    box-shadow: 0 8px 30px #0003;
+}
+
+[data-theme="dark"] .address-search input,
+.dark .address-search input {
+    background: #0b1613;
+    color: #f1f5f9;
+    border-color: #30463e;
+}
+
+[data-theme="dark"] .address-search input::placeholder,
+.dark .address-search input::placeholder {
+    color: #94a3b8;
+}
+
+@media (max-width: 600px) {
+    .ro-mappls-shell {
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+    .ro-mappls-shell .map {
+        height: 420px !important;
+    }
+}

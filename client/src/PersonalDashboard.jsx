@@ -1,4 +1,5 @@
-﻿import {
+import { formatDuration } from "./formatDuration";
+import {
     Route, Map, Bookmark, LogOut,
     PanelLeft, ChevronRight
 } from "lucide-react";
@@ -29,11 +30,11 @@ export default function PersonalDashboard({ auth }) {
 
                 <div className="ro-brand">
                     <div className="ro-logo">
-                        <Route size={23}/>
+                        <img src="/logo.png" alt="OptiPath" className="op-dashboard-logo"/>
                     </div>
 
                     <div className="ro-brand-text">
-                        <strong>RouteOptima</strong>
+                        <strong>OptiPath</strong>
                         <small>Personal workspace</small>
                     </div>
                 </div>
@@ -159,3 +160,8 @@ export default function PersonalDashboard({ auth }) {
     );
 }
 
+
+
+
+
+import "./result-polish.css";
