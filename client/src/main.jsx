@@ -87,3 +87,5 @@ createRoot(document.getElementById("root")).render(
         </BrowserRouter>
 
 );
+
+import './mobile-pro.css';

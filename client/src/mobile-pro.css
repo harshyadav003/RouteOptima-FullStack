@@ -1,0 +1,212 @@
+﻿/* OptiPath Mobile Responsive UI */
+
+@media (max-width: 900px) {
+
+    html, body, #root {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    #root .ro-dashboard {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    #root .ro-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 12px !important;
+        box-sizing: border-box;
+    }
+
+    #root .ro-topbar {
+        min-width: 0;
+        padding: 10px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+        box-sizing: border-box;
+    }
+
+    #root .app {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    #root .app > header {
+        padding: 14px 4px !important;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    #root .app > main,
+    #root main:has(> aside):has(.ro-mappls-shell) {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 14px !important;
+        padding: 0 !important;
+    }
+
+    #root .app > main > aside,
+    #root .app > main > section {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    #root .app > main > aside {
+        padding: 14px !important;
+    }
+
+    #root .ro-content h1 {
+        font-size: 23px !important;
+        line-height: 1.3;
+        letter-spacing: -0.5px;
+    }
+
+    #root .ro-content h2 {
+        font-size: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    #root .ro-content input,
+    #root .ro-content select,
+    #root .ro-content textarea {
+        min-width: 0;
+        max-width: 100%;
+        font-size: 16px !important;
+        box-sizing: border-box;
+    }
+
+    #root .address-search,
+    #root .address-search input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    #root .app button.primary {
+        width: 100%;
+        min-height: 46px;
+        font-size: 15px;
+    }
+
+    #root .ro-mappls-shell {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    #root .app .ro-mappls-shell > div[id^="mappls-"],
+    #root .ro-mappls-shell > div[id^="mappls-"] {
+        height: clamp(280px, 48vh, 420px) !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #root .results {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #root .app .results .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    #root .results .metrics article {
+        min-width: 0;
+        min-height: 90px;
+        padding: 12px !important;
+    }
+
+    #root .app .results .metrics h2 {
+        font-size: clamp(16px, 4.5vw, 23px) !important;
+        overflow-wrap: anywhere;
+    }
+
+    #root .app .results .metrics small {
+        font-size: 12px !important;
+    }
+
+    #root .sequence {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    #root .sequence span {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-size: 12px !important;
+    }
+
+    #root .ro-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px;
+    }
+
+    #root .ro-stat-card {
+        min-width: 0;
+        min-height: 110px;
+        padding: 12px;
+    }
+
+    #root .ro-stat-value {
+        font-size: 25px;
+        overflow-wrap: anywhere;
+    }
+
+    #root .ro-analytics-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    #root .ro-table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #root .ro-content {
+        padding: 8px !important;
+    }
+
+    #root .ro-topbar {
+        padding: 8px;
+    }
+
+    #root .app > main > aside {
+        padding: 10px !important;
+    }
+
+    #root .ro-overview-heading {
+        padding: 12px 0;
+    }
+
+    #root .ro-overview-heading h1 {
+        font-size: 22px !important;
+    }
+
+    #root .ro-dashboard .ro-theme-selector button {
+        padding: 0 7px;
+    }
+}
+
+@media (max-width: 360px) {
+    #root .app .results .metrics,
+    #root .ro-stat-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
