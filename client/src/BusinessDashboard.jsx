@@ -1,4 +1,4 @@
-import { cloneElement } from "react";
+﻿import { cloneElement } from "react";
 import { useState } from "react";
 
 import {
@@ -32,7 +32,7 @@ export default function BusinessDashboard({auth,children}) {
 
     const workspace = "business";
     const [page,setPage] = useState("overview");
-    const [collapsed,setCollapsed] = useState(false);
+    const [collapsed,setCollapsed] = useState(() => window.innerWidth <= 900);
     const [restoredPlan,setRestoredPlan] = useState(null);
 
     function reusePlan(plan) {
@@ -183,3 +183,4 @@ export default function BusinessDashboard({auth,children}) {
         </div>
     );
 }
+

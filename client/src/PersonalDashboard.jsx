@@ -1,4 +1,4 @@
-import { formatDuration } from "./formatDuration";
+﻿import { formatDuration } from "./formatDuration";
 import {
     Route, Map, Bookmark, LogOut,
     PanelLeft, ChevronRight
@@ -13,7 +13,7 @@ import ThemeSelector from "./ThemeSelector";
 
 export default function PersonalDashboard({ auth }) {
 
-    const [collapsed,setCollapsed] = useState(false);
+    const [collapsed,setCollapsed] = useState(() => window.innerWidth <= 900);
     const [restoredPlan,setRestoredPlan] = useState(null);
 
     const navigate = useNavigate();
@@ -165,3 +165,4 @@ export default function PersonalDashboard({ auth }) {
 
 
 import "./result-polish.css";
+
